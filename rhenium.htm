@@ -1,0 +1,1924 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RHENIUM (Re - 75) — Siêu Hợp Kim Ni-Re, Xúc Tác Pt-Re &amp; Ứng Dụng</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        slate: {
+                            950: '#020617',
+                        },
+                        re75: {
+                            cobalt: '#38bdf8',
+                            indigo: '#818cf8',
+                            amber: '#f59e0b',
+                            gold: '#fbbf24',
+                        }
+                    },
+                    boxShadow: {
+                        're75-alloy': '0 0 28px rgba(56, 189, 248, 0.34), 0 0 56px rgba(129, 140, 248, 0.16)',
+                        're75-cat': '0 0 28px rgba(245, 158, 11, 0.32), 0 0 56px rgba(56, 189, 248, 0.16)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Lưới tọa độ khoa học mờ trên nền slate-950 */
+        .scientific-grid {
+            background-color: #020617;
+            background-image:
+                linear-gradient(to right, rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(129, 140, 248, 0.045) 1px, transparent 1px);
+            background-size: 36px 36px;
+        }
+
+        /* Thẻ kính mờ chuẩn phòng thí nghiệm hiện đại */
+        .glass-card {
+            background: rgba(15, 23, 42, 0.72);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+    </style>
+</head>
+<body class="scientific-grid text-slate-200 font-sans antialiased selection:bg-sky-500/30 selection:text-sky-200 overflow-x-hidden">
+
+    <!-- Ánh sáng nền xanh coban-chàm siêu hợp kim & hổ phách-vàng xúc tác / chịu nhiệt -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <div class="absolute -top-44 -left-44 w-[32rem] h-[32rem] bg-sky-500/14 rounded-full blur-3xl"></div>
+        <div class="absolute top-1/3 -right-44 w-[36rem] h-[36rem] bg-indigo-500/12 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 left-1/4 w-[28rem] h-[28rem] bg-amber-500/10 rounded-full blur-3xl"></div>
+    </div>
+
+    <!-- 1. THANH ĐIỀU HƯỚNG DÍNH PHÍA TRÊN -->
+    <nav class="sticky top-0 z-50 backdrop-blur-xl bg-slate-950/85 border-b border-sky-500/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 gap-3">
+                <!-- Huy hiệu thương hiệu Re-75 · RHENIUM -->
+                <a href="#overview" class="flex items-center gap-3 group flex-shrink-0">
+                    <span class="px-2.5 h-9 rounded-xl bg-gradient-to-br from-sky-400 via-indigo-400 to-amber-400 flex items-center justify-center text-slate-950 font-mono font-extrabold text-sm shadow-re75-alloy group-hover:scale-105 transition-transform">
+                        75 Re
+                    </span>
+                    <div class="flex flex-col">
+                        <span class="font-bold tracking-wider text-white text-sm sm:text-base leading-none">
+                            Re-75 · RHENIUM
+                        </span>
+                        <span class="text-[10px] font-mono text-sky-300 tracking-widest mt-0.5">
+                            ¹⁸⁵Re (~37,40%) • ¹⁸⁷Re (~62,60%) • [Xe] 4f¹⁴ 5d⁵ 6s² • Ni–Re &amp; Pt–Re
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Các liên kết cuộn mượt -->
+                <div class="hidden md:flex items-center space-x-5 text-sm font-medium text-slate-300">
+                    <a href="#overview" class="hover:text-sky-300 transition-colors">Tổng quan</a>
+                    <a href="#atom" class="hover:text-indigo-300 transition-colors">Mô hình nguyên tử</a>
+                    <a href="#properties" class="hover:text-sky-300 transition-colors">Tính chất &amp; Phổ</a>
+                    <a href="#lab" class="px-3.5 py-1.5 rounded-xl bg-sky-500/15 border border-sky-400/40 text-sky-200 hover:bg-sky-500/25 hover:shadow-re75-alloy transition-all flex items-center gap-1.5">
+                        <i data-lucide="flask-conical" class="w-4 h-4 text-sky-300"></i> Phòng thí nghiệm
+                    </a>
+                    <a href="#applications" class="hover:text-amber-300 transition-colors">Ứng dụng &amp; Trắc nghiệm</a>
+                </div>
+
+                <!-- Nút nhảy nhanh vào phòng thí nghiệm trên thiết bị di động -->
+                <div class="md:hidden">
+                    <a href="#lab" class="px-3 py-1.5 rounded-lg bg-sky-500/15 border border-sky-400/40 text-sky-200 text-xs font-mono">
+                        Lab Re-75
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 2. HERO SECTION & THẺ TUẦN HOÀN TƯƠNG TÁC Re - 75 -->
+    <header id="overview" class="relative z-10 pt-10 pb-16 sm:pt-16 sm:pb-24 border-b border-slate-800/80 scroll-mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+
+                <!-- Nội dung giới thiệu & các thẻ chỉ số chuẩn của Rheni -->
+                <div class="lg:col-span-8 space-y-6">
+                    <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full glass-card border border-sky-500/35 text-xs font-mono">
+                        <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
+                        <span class="text-sky-300">Kim loại chuyển tiếp · Nhóm 7 · Chu kỳ 6</span>
+                        <span class="text-slate-600">•</span>
+                        <span class="text-indigo-300">KHỐI LƯỢNG RIÊNG ~21,02 g/cm³</span>
+                        <span class="text-slate-600">•</span>
+                        <span class="text-amber-300">NÓNG CHẢY ~3.186 °C</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
+                        <span class="bg-clip-text text-transparent bg-gradient-to-r from-sky-300 via-indigo-200 to-amber-300">
+                            Rhenium / Rheni (Re)
+                        </span>
+                        <span class="block text-xl sm:text-3xl lg:text-4xl font-semibold text-slate-300 mt-2">
+                            Siêu hợp kim Ni–Re chống biến dạng rão nhiệt cao, xúc tác Pt–Re &amp; kim loại chịu nhiệt cực hạn
+                        </span>
+                    </h1>
+
+                    <p class="text-slate-300/90 text-base sm:text-lg max-w-2xl leading-relaxed">
+                        Rheni (số nguyên tử <span class="font-mono text-sky-300 font-semibold">Z = 75</span>, nguyên tử khối chuẩn <span class="font-mono text-white font-semibold">~186,207 u</span>, cấu hình electron <span class="font-mono text-sky-300 font-semibold">[Xe] 4f¹⁴ 5d⁵ 6s²</span>) là kim loại chuyển tiếp Nhóm 7, Chu kỳ 6 sở hữu <strong class="text-sky-300">khối lượng riêng ~21,02 g/cm³</strong> (thuộc nhóm kim loại nặng nhất), <strong class="text-amber-300">nhiệt độ nóng chảy ~3.186 °C</strong>, <strong class="text-indigo-300">nhiệt độ sôi ~5.596 °C</strong>, cùng hai đồng vị tự nhiên <span class="font-mono text-white">¹⁸⁵Re (~37,40%)</span> và <span class="font-mono text-white">¹⁸⁷Re (~62,60%)</span>.
+                    </p>
+
+                    <!-- Nút hành động -->
+                    <div class="flex flex-wrap gap-4 pt-1">
+                        <a href="#lab" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-sky-400 via-indigo-300 to-amber-300 text-slate-950 font-bold text-sm sm:text-base shadow-re75-alloy hover:scale-[1.02] transition-all flex items-center gap-2">
+                            <i data-lucide="flask-conical" class="w-4 h-4"></i> Mở Phòng Thí Nghiệm (Ni–Re Rão &amp; Pt–Re)
+                        </a>
+                        <a href="#atom" class="px-6 py-3.5 rounded-xl glass-card border border-indigo-400/40 hover:border-indigo-400 text-indigo-200 font-semibold text-sm sm:text-base transition-all flex items-center gap-2">
+                            <i data-lucide="atom" class="w-4 h-4 text-indigo-400"></i> Mô Hình Nguyên Tử ¹⁸⁵Re
+                        </a>
+                    </div>
+
+                    <!-- Các ô thông số chuẩn của Rheni -->
+                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 pt-4">
+                        <div class="p-3 rounded-2xl glass-card border border-slate-800 hover:border-sky-400/40 transition-colors">
+                            <div class="text-[10px] font-mono text-slate-400 uppercase">Nguyên tử khối</div>
+                            <div class="text-xs sm:text-sm font-mono font-extrabold text-sky-300 mt-1.5">~186,207 u</div>
+                            <div class="text-[10px] text-slate-400 mt-0.5">Z = 75 · Nhóm 7 CK 6</div>
+                        </div>
+                        <div class="p-3 rounded-2xl glass-card border border-slate-800 hover:border-indigo-400/40 transition-colors">
+                            <div class="text-[10px] font-mono text-slate-400 uppercase">Cấu hình e⁻</div>
+                            <div class="text-[11px] font-mono font-extrabold text-indigo-300 mt-1.5">[Xe] 4f¹⁴ 5d⁵ 6s²</div>
+                            <div class="text-[10px] text-slate-400 mt-0.5">K:2 L:8 M:18 N:32 O:13 P:2</div>
+                        </div>
+                        <div class="p-3 rounded-2xl glass-card border border-slate-800 hover:border-sky-400/40 transition-colors">
+                            <div class="text-[10px] font-mono text-slate-400 uppercase">Khối lượng riêng</div>
+                            <div class="text-xs sm:text-sm font-mono font-extrabold text-sky-300 mt-1.5">~21,02 g/cm³</div>
+                            <div class="text-[10px] text-sky-200/80 mt-0.5">Siêu đậm đặc (HCP)</div>
+                        </div>
+                        <div class="p-3 rounded-2xl glass-card border border-slate-800 hover:border-amber-400/40 transition-colors">
+                            <div class="text-[10px] font-mono text-slate-400 uppercase">Nhiệt độ nóng chảy</div>
+                            <div class="text-xs sm:text-sm font-mono font-extrabold text-amber-300 mt-1.5">~3.186 °C</div>
+                            <div class="text-[10px] text-amber-200/80 mt-0.5">Chịu nhiệt cực cao</div>
+                        </div>
+                        <div class="p-3 rounded-2xl glass-card border border-slate-800 hover:border-indigo-400/40 transition-colors">
+                            <div class="text-[10px] font-mono text-slate-400 uppercase">Nhiệt độ sôi</div>
+                            <div class="text-xs sm:text-sm font-mono font-extrabold text-indigo-300 mt-1.5">~5.596 °C</div>
+                            <div class="text-[10px] text-slate-400 mt-0.5">Bền bay hơi nhiệt cao</div>
+                        </div>
+                        <div class="p-3 rounded-2xl glass-card border border-slate-800 hover:border-amber-400/40 transition-colors">
+                            <div class="text-[10px] font-mono text-slate-400 uppercase">Đồng vị tự nhiên</div>
+                            <div class="text-xs sm:text-sm font-mono font-extrabold text-white mt-1.5">¹⁸⁵Re ~37,40%</div>
+                            <div class="text-[10px] text-amber-300 mt-0.5">¹⁸⁷Re ~62,60%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Thẻ nguyên tố tuần hoàn tương tác Re - 75 -->
+                <div class="lg:col-span-4 flex justify-center lg:justify-end">
+                    <div id="re75PeriodicCard" role="button" tabindex="0"
+                        title="Nhấp để chuyển đổi giữa Chế độ A: Siêu hợp kim Ni–Re (Re⁰ & chống biến dạng rão / khuếch tán) và Chế độ B: Xúc tác Pt–Re & Hóa trị (Re⁴⁺ / Re⁷⁺)"
+                        class="relative cursor-pointer select-none w-72 sm:w-80 p-6 rounded-3xl glass-card border-2 border-sky-400/65 shadow-re75-alloy transition-all duration-500 hover:scale-[1.02]">
+
+                        <div class="flex justify-between items-start">
+                            <span id="cardZ75" class="font-mono text-4xl font-extrabold text-sky-300 transition-colors">75</span>
+                            <div class="text-right">
+                                <span id="cardModeBadge75" class="inline-block px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-200 font-mono text-[11px] border border-sky-400/40 transition-all">
+                                    Chế độ A: Siêu hợp kim Ni–Re
+                                </span>
+                                <div class="text-xs font-mono text-slate-400 mt-1.5">2, 8, 18, 32, 13, 2 • Nhóm 7 CK 6</div>
+                            </div>
+                        </div>
+
+                        <div class="my-6 text-center">
+                            <div id="cardSymbolRe75" class="text-8xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-white via-sky-200 to-indigo-300 drop-shadow-[0_0_20px_rgba(56,189,248,0.65)] transition-all duration-500">
+                                Re
+                            </div>
+                            <div class="text-xl font-bold tracking-widest text-white uppercase mt-2">
+                                Rhenium / Rheni
+                            </div>
+                            <div id="cardSub75" class="text-xs font-mono text-sky-300 mt-1.5">
+                                Re⁰ • Chống biến dạng rão &amp; khuếch tán • ~3.186 °C
+                            </div>
+                        </div>
+
+                        <div class="pt-4 border-t border-slate-800 flex justify-between items-center font-mono text-xs">
+                            <div>
+                                <span class="text-slate-400 block text-[10px]">Nguyên tử khối</span>
+                                <span class="text-white font-bold text-sm">~186,207 u</span>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-slate-400 block text-[10px]">Trọng tâm chế độ</span>
+                                <span id="cardMeta75" class="text-sky-300 font-bold text-sm">Re⁰ • ~21,02 g/cm³</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-3 text-center text-[11px] font-mono text-slate-400">
+                            <i data-lucide="repeat" class="w-3.5 h-3.5 inline mr-1 text-sky-400"></i> Nhấp thẻ để đổi Chế độ A (Siêu hợp kim Ni–Re) / Chế độ B (Xúc tác Pt–Re &amp; Hóa trị)
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- NỘI DUNG CHÍNH -->
+    <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-24">
+
+        <!-- SECTION 2 (#atom) — MÔ HÌNH NGUYÊN TỬ ¹⁸⁵Re TƯƠNG TÁC (HTML5 CANVAS) -->
+        <section id="atom" class="scroll-mt-20">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-6 gap-4">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white flex items-center gap-3">
+                        <span class="w-2 h-8 rounded-full bg-gradient-to-b from-sky-400 to-amber-400 shadow-re75-alloy"></span>
+                        Mô Hình Nguyên Tử Rheni-185 (¹⁸⁵Re) Tương Tác
+                    </h2>
+                    <p class="text-slate-400 text-sm sm:text-base mt-1">
+                        Hạt nhân đồng vị bền <span class="text-sky-300 font-mono">¹⁸⁵Re (~37,40%)</span> gồm <span class="text-sky-400 font-mono">75 proton</span> và <span class="text-slate-200 font-mono">110 neutron</span> dao động nhiệt nhẹ tại tâm, bao quanh bởi <span class="text-amber-300 font-mono">75 electron</span> trên 6 lớp vỏ (<span class="font-mono text-white">K:2, L:8, M:18, N:32, O:13, P:2</span>), làm nổi bật các electron hóa trị <span class="font-mono text-sky-300">5d⁵</span> và <span class="font-mono text-amber-300">6s²</span> nằm ngoài phân lớp <span class="font-mono text-indigo-300">4f¹⁴</span> đã lấp đầy.
+                    </p>
+                </div>
+                <div class="flex flex-wrap items-center gap-3 text-xs font-mono text-slate-300 glass-card px-3.5 py-2 rounded-xl border border-slate-800">
+                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-sky-400 inline-block"></span> Proton (75)</span>
+                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-slate-200 inline-block"></span> Neutron (110)</span>
+                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block shadow-[0_0_8px_#fbbf24]"></span> Hóa trị 5d⁵ &amp; 6s²</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 glass-card border border-slate-800 rounded-3xl p-4 sm:p-6">
+                <!-- Khung Canvas Nguyên tử Re-185 -->
+                <div class="lg:col-span-8 relative rounded-2xl bg-slate-950 border border-slate-800 overflow-hidden flex items-center justify-center min-h-[420px] sm:min-h-[520px]" id="re75-atom-wrapper">
+                    <canvas id="re75AtomCanvas" class="w-full h-full block"></canvas>
+
+                    <!-- HUD thông tin nguyên tử -->
+                    <div class="absolute top-3 left-3 pointer-events-none font-mono text-[11px] sm:text-xs bg-slate-950/85 backdrop-blur-md px-3.5 py-2 rounded-xl border border-slate-800 space-y-0.5">
+                        <div class="text-slate-300">HẠT NHÂN: <span class="text-sky-300">¹⁸⁵Re (75p + 110n) • ~37,40%</span></div>
+                        <div id="re75ValenceHud" class="text-amber-300">HÓA TRỊ 5d⁵ &amp; 6s² (NGOÀI 4f¹⁴) • XUNG HÓA TRỊ &amp; PHOTON: ĐANG BẬT</div>
+                    </div>
+                </div>
+
+                <!-- Bảng điều khiển & bảng phân bố từng lớp vỏ tương tác -->
+                <div class="lg:col-span-4 flex flex-col justify-between space-y-4 bg-slate-900/90 p-5 rounded-2xl border border-slate-800">
+                    <div class="space-y-3.5">
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+                            <h3 class="font-bold text-white text-lg flex items-center gap-2">
+                                <i data-lucide="sliders" class="w-4 h-4 text-sky-400"></i> Điều Khiển Nguyên Tử
+                            </h3>
+                            <div class="flex items-center gap-1.5">
+                                <button type="button" id="re75PulseBtn" title="Kích hoạt xung hóa trị &amp; photon"
+                                    class="px-2.5 py-1.5 rounded-xl bg-amber-500/20 border border-amber-400/40 text-amber-200 font-mono text-xs font-bold hover:bg-amber-500/30 transition-all flex items-center gap-1 cursor-pointer">
+                                    <i data-lucide="zap" class="w-3.5 h-3.5 text-amber-300"></i>
+                                    <span>Xung hóa trị &amp; photon</span>
+                                </button>
+                                <button type="button" id="re75PlayPauseBtn"
+                                    class="px-3 py-1.5 rounded-xl bg-sky-500/20 border border-sky-400/40 text-sky-200 font-mono text-xs font-bold hover:bg-sky-500/30 transition-all flex items-center gap-1.5 cursor-pointer">
+                                    <i id="re75PlayPauseIcon" data-lucide="pause" class="w-3.5 h-3.5"></i>
+                                    <span id="re75PlayPauseText">Tạm dừng</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Thanh trượt tốc độ quay -->
+                        <div>
+                            <div class="flex justify-between text-sm mb-1.5">
+                                <label for="re75SpeedSlider" class="text-slate-300 font-medium">Tốc độ quay electron</label>
+                                <span id="re75SpeedValue" class="font-mono text-sky-400 font-bold">1.0x</span>
+                            </div>
+                            <input type="range" id="re75SpeedSlider" min="0.1" max="3" step="0.1" value="1"
+                                class="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-sky-400">
+                        </div>
+
+                        <!-- Bật/tắt đường quỹ đạo -->
+                        <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-950 border border-slate-800">
+                            <div>
+                                <div class="text-xs sm:text-sm font-semibold text-white">Vòng quỹ đạo</div>
+                                <div class="text-[11px] text-slate-400">6 lớp vỏ K → P</div>
+                            </div>
+                            <button type="button" id="toggleRe75OrbitsBtn" aria-pressed="true"
+                                class="relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-sky-400 transition-colors duration-200">
+                                <span id="toggleRe75OrbitsKnob" class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-slate-950 shadow transition duration-200 translate-x-5"></span>
+                            </button>
+                        </div>
+
+                        <!-- Bật/tắt làm nổi bật hóa trị 5d⁵ & 6s² và xung hóa trị & photon -->
+                        <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-950 border border-amber-500/30">
+                            <div>
+                                <div class="text-xs sm:text-sm font-semibold text-white">Hóa trị 5d⁵ &amp; 6s² + Xung photon</div>
+                                <div class="text-[11px] text-slate-400">Ngoài phân lớp 4f¹⁴ bão hòa</div>
+                            </div>
+                            <button type="button" id="toggleRe75ValenceBtn" aria-pressed="true"
+                                class="relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-amber-400 transition-colors duration-200">
+                                <span id="toggleRe75ValenceKnob" class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-slate-950 shadow transition duration-200 translate-x-5"></span>
+                            </button>
+                        </div>
+
+                        <!-- Chuyển phép chiếu 2D / 3D -->
+                        <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-950 border border-slate-800">
+                            <div>
+                                <div class="text-xs sm:text-sm font-semibold text-white">Phép chiếu 2D / 3D</div>
+                                <div class="text-[11px] text-slate-400">Mặt phẳng hoặc góc nghiêng 3D</div>
+                            </div>
+                            <button type="button" id="toggleRe753DBtn"
+                                class="px-3 py-1 rounded-lg bg-indigo-500/20 border border-indigo-400/40 text-indigo-200 font-mono text-xs font-bold hover:bg-indigo-500/30 transition-all cursor-pointer">
+                                Phép chiếu: 3D
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Bảng phân bố từng lớp vỏ tương tác (K:2, L:8, M:18, N:32, O:13, P:2) -->
+                    <div class="p-3.5 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-2.5">
+                        <div class="flex justify-between items-center text-xs font-mono">
+                            <span class="text-slate-400 uppercase">Bảng lớp vỏ (nhấp để chọn)</span>
+                            <span class="text-amber-300 font-bold">4f¹⁴ 5d⁵ 6s² • Tổng 75 e⁻</span>
+                        </div>
+                        <div class="grid grid-cols-3 sm:grid-cols-6 gap-1.5 text-center font-mono">
+                            <button type="button" data-re-shell="K"
+                                class="re-shell-btn p-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-sky-400/60 transition-all cursor-pointer">
+                                <div class="text-[9px] text-slate-400">K (n=1)</div>
+                                <div class="text-xs font-bold text-white">2</div>
+                            </button>
+                            <button type="button" data-re-shell="L"
+                                class="re-shell-btn p-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-sky-400/60 transition-all cursor-pointer">
+                                <div class="text-[9px] text-slate-400">L (n=2)</div>
+                                <div class="text-xs font-bold text-white">8</div>
+                            </button>
+                            <button type="button" data-re-shell="M"
+                                class="re-shell-btn p-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-sky-400/60 transition-all cursor-pointer">
+                                <div class="text-[9px] text-slate-400">M (n=3)</div>
+                                <div class="text-xs font-bold text-white">18</div>
+                            </button>
+                            <button type="button" data-re-shell="N"
+                                class="re-shell-btn p-1.5 rounded-lg bg-indigo-950/60 border border-indigo-400/50 hover:border-indigo-300 transition-all cursor-pointer">
+                                <div class="text-[9px] text-indigo-300">N (4f¹⁴)</div>
+                                <div class="text-xs font-bold text-indigo-200">32</div>
+                            </button>
+                            <button type="button" data-re-shell="O"
+                                class="re-shell-btn p-1.5 rounded-lg bg-sky-950/80 border-2 border-sky-400 transition-all cursor-pointer">
+                                <div class="text-[9px] text-sky-300">O (5d⁵)</div>
+                                <div class="text-xs font-bold text-sky-200">13</div>
+                            </button>
+                            <button type="button" data-re-shell="P"
+                                class="re-shell-btn p-1.5 rounded-lg bg-amber-950/60 border border-amber-400/50 hover:border-amber-300 transition-all cursor-pointer">
+                                <div class="text-[9px] text-amber-300">P (6s²)</div>
+                                <div class="text-xs font-bold text-amber-200">2</div>
+                            </button>
+                        </div>
+                        <div id="re75ShellDetail" class="text-[11px] text-slate-300 font-sans pt-1 bg-slate-900/70 p-2.5 rounded-xl border border-slate-800/80">
+                            <strong class="text-sky-300 font-mono">Lớp O (n=5 • 13 e⁻ — 5s² 5p⁶ 5d⁵):</strong> Năm electron bán bão hòa <span class="font-mono text-sky-300">5d⁵</span> cùng cặp <span class="font-mono text-amber-300">6s²</span> tạo dải hóa trị phong phú (từ <span class="font-mono text-indigo-300">Re⁴⁺ / ReO₂</span> đến <span class="font-mono text-amber-300">Re⁷⁺ / ReO₄⁻ / Re₂O₇</span>) và khả năng tương tác bề mặt xúc tác Pt–Re ngay sau phân lớp <span class="font-mono text-indigo-300">4f¹⁴</span> đã lấp đầy.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3 (#properties) — LỊCH SỬ (1925), TÍNH CHẤT, TRẠNG THÁI OXI HÓA & BIỂU ĐỒ PHỔ / QUANG HỌC (200–800 nm) -->
+        <section id="properties" class="scroll-mt-20 space-y-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Lịch sử phát hiện: 1925 tại Berlin bởi Walter Noddack, Ida Tacke và Otto Berg (sông Rhine - Rhenus) -->
+                <div class="lg:col-span-6 rounded-3xl glass-card border border-slate-800 hover:border-sky-400/40 p-6 sm:p-7 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-11 h-11 rounded-2xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-400">
+                                <i data-lucide="compass" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h2 class="text-xl sm:text-2xl font-bold text-white">Lịch Sử Phát Hiện (1925): Noddack, Tacke &amp; Berg</h2>
+                                <p class="text-xs font-mono text-slate-400">Berlin (1925) • Walter Noddack • Ida Tacke • Otto Berg • Sông Rhine (*Rhenus*)</p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-3.5 text-sm text-slate-300 leading-relaxed">
+                            <p>
+                                Năm <strong class="text-sky-300">1925</strong>, tại <strong class="text-white">Berlin</strong>, nhóm nghiên cứu của <strong class="text-white">Walter Noddack</strong>, <strong class="text-amber-300">Ida Tacke</strong> và <strong class="text-indigo-300">Otto Berg</strong> đã phát hiện nguyên tố thứ 75 thông qua phổ tia X đặc trưng trên quặng bạch kim và columbite, đặt tên là <strong class="text-sky-300">rhenium</strong> theo tên tiếng Latinh của dòng sông <strong class="text-white">Rhine (*Rhenus*)</strong>.
+                            </p>
+                            <p>
+                                Rheni là một trong các nguyên tố bền được phát hiện muộn nhất do <strong class="text-amber-300">sự cực kỳ hiếm gặp trong vỏ Trái Đất</strong> (chỉ ở mức phần tỷ, thường thu hồi cùng quặng molipden và đồng). Khối lượng riêng lớn <strong class="font-mono text-sky-300">~21,02 g/cm³</strong> và nhiệt độ nóng chảy <strong class="font-mono text-amber-300">~3.186 °C</strong> khiến nó trở thành vật liệu thiết yếu cho động cơ hàng không và xúc tác hóa dầu.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="mt-5 p-3.5 rounded-2xl bg-sky-950/35 border border-sky-400/25 text-xs text-sky-200 flex items-center gap-2.5">
+                        <i data-lucide="sparkles" class="w-4 h-4 text-sky-300 flex-shrink-0"></i>
+                        <span><strong>Phát hiện muộn (Berlin, 1925):</strong> Xác nhận qua quang phổ tia X bởi Noddack, Tacke &amp; Berg; đặt theo sông Rhine (*Rhenus*) do cực kỳ hiếm trong vỏ Trái Đất.</span>
+                    </div>
+                </div>
+
+                <!-- Bảng tính chất & đồng vị tiêu biểu -->
+                <div class="lg:col-span-6 rounded-3xl glass-card border border-slate-800 hover:border-indigo-400/40 p-6 sm:p-7 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-11 h-11 rounded-2xl bg-indigo-500/15 border border-indigo-400/30 flex items-center justify-center text-indigo-400">
+                                <i data-lucide="layers" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h2 class="text-xl sm:text-2xl font-bold text-white">Tính Chất Vật Lý, Hóa Học &amp; Đồng Vị</h2>
+                                <p class="text-xs font-mono text-slate-400">Kim loại chuyển tiếp Nhóm 7 · Chu kỳ 6 • Cấu trúc lục giác xếp chặt (HCP)</p>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-2.5 text-sm">
+                            <li class="flex justify-between py-2 border-b border-slate-800/80">
+                                <span class="text-slate-400">Số nguyên tử &amp; Nguyên tử khối</span>
+                                <span class="font-mono font-bold text-sky-300">Z = 75 • ~186,207 u</span>
+                            </li>
+                            <li class="flex justify-between py-2 border-b border-slate-800/80">
+                                <span class="text-slate-400">Cấu hình electron</span>
+                                <span class="font-mono font-bold text-indigo-300">[Xe] 4f¹⁴ 5d⁵ 6s² (2,8,18,32,13,2)</span>
+                            </li>
+                            <li class="flex justify-between py-2 border-b border-slate-800/80">
+                                <span class="text-slate-400">Khối lượng riêng • Nóng chảy / Sôi</span>
+                                <span class="font-mono font-bold text-amber-300">~21,02 g/cm³ • ~3.186 / ~5.596 °C</span>
+                            </li>
+                            <li class="flex justify-between py-2 border-b border-slate-800/80">
+                                <span class="text-slate-400">Đồng vị tự nhiên</span>
+                                <span class="font-mono font-bold text-white">¹⁸⁵Re (~37,40%) • ¹⁸⁷Re (~62,60%)</span>
+                            </li>
+                            <li class="flex justify-between py-2">
+                                <span class="text-slate-400">Trạng thái &amp; hợp chất tiêu biểu</span>
+                                <span class="font-semibold text-slate-200 text-right">Re⁰ (5d⁵ 6s²); Re⁴⁺ / ReO₂; Re⁷⁺ / ReO₄⁻ / Re₂O₇</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="mt-5 pt-3 border-t border-slate-800 text-xs text-slate-400 flex items-center justify-between font-mono">
+                        <span>Nhóm 7 · Chu kỳ 6 • HCP</span>
+                        <span class="text-sky-300">Dải phổ khảo sát: 200 – 800 nm</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3 Thẻ trạng thái/hợp chất (Re⁰ (5d⁵ 6s²), Re⁴⁺ / ReO₂, Re⁷⁺ / ReO₄⁻ / Re₂O₇) & Biểu đồ phổ / quang học (200–800 nm) -->
+            <div class="rounded-3xl glass-card border border-sky-500/30 p-6 sm:p-8 shadow-re75-alloy space-y-8">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-slate-800">
+                    <div>
+                        <span class="text-xs font-mono uppercase tracking-wider text-sky-400">Trạng thái oxi hóa &amp; hợp chất • Đáp ứng phổ UV–Khả kiến–NIR (200–800 nm)</span>
+                        <h3 class="text-xl sm:text-2xl font-bold text-white mt-0.5">
+                            Re⁰ (5d⁵ 6s²), Re⁴⁺ / ReO₂ &amp; Re⁷⁺ / ReO₄⁻ / Re₂O₇ — Hóa Học &amp; Quang Phổ
+                        </h3>
+                    </div>
+
+                    <div class="inline-flex flex-wrap rounded-2xl bg-slate-950 p-1.5 border border-slate-800 self-start gap-1">
+                        <button type="button" id="btnReTab0"
+                            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold bg-sky-400 text-slate-950 transition-all cursor-pointer">
+                            Re⁰ (5d⁵ 6s²)
+                        </button>
+                        <button type="button" id="btnReTab4"
+                            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold text-indigo-300 hover:text-white transition-all cursor-pointer">
+                            Re⁴⁺ / ReO₂
+                        </button>
+                        <button type="button" id="btnReTab7"
+                            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold text-amber-300 hover:text-white transition-all cursor-pointer">
+                            Re⁷⁺ / ReO₄⁻ / Re₂O₇
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 3 thẻ trạng thái oxi hóa hiển thị trực tiếp -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div id="reCard0" class="p-4 rounded-2xl bg-slate-950/90 border-2 border-sky-400/70 transition-all space-y-1.5">
+                        <div class="flex items-center justify-between font-mono text-xs">
+                            <span class="text-sky-300 font-bold">Re⁰ (5d⁵ 6s²)</span>
+                            <span class="text-slate-400">~21,02 g/cm³</span>
+                        </div>
+                        <div class="text-sm font-bold text-white">Kim loại Rheni &amp; Xúc tác Pt–Re</div>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Bền ở ~3.186 °C, phản xạ cao vùng khả kiến–NIR, tham gia siêu hợp kim Ni–Re và biến tính bề mặt xúc tác Pt–Re.
+                        </p>
+                    </div>
+
+                    <div id="reCard4" class="p-4 rounded-2xl bg-slate-950/90 border border-slate-800 hover:border-indigo-400/50 transition-all space-y-1.5">
+                        <div class="flex items-center justify-between font-mono text-xs">
+                            <span class="text-indigo-300 font-bold">Re⁴⁺ / ReO₂</span>
+                            <span class="text-slate-400">Hóa trị +4</span>
+                        </div>
+                        <div class="text-sm font-bold text-white">Rheni Đioxit Dẫn Điện</div>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Dẫn điện tốt, hấp thụ rộng dải khả kiến do electron d tự do / chuyển dịch điện tử, pha trung gian nhiệt-hóa học.
+                        </p>
+                    </div>
+
+                    <div id="reCard7" class="p-4 rounded-2xl bg-slate-950/90 border border-slate-800 hover:border-amber-400/50 transition-all space-y-1.5">
+                        <div class="flex items-center justify-between font-mono text-xs">
+                            <span class="text-amber-300 font-bold">Re⁷⁺ / ReO₄⁻ / Re₂O₇</span>
+                            <span class="text-slate-400">Hóa trị +7 (d⁰)</span>
+                        </div>
+                        <div class="text-sm font-bold text-white">Perrhenat &amp; Heptoxit Tiền Chất</div>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Số oxi hóa cao nhất +7 với lõi d⁰, hấp thụ mạnh ở vùng tử ngoại (UV) và làm tiền chất điều chế xúc tác chứa Re.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <!-- Cột mô tả chi tiết trạng thái đang chọn -->
+                    <div class="lg:col-span-5 space-y-4">
+                        <div class="flex items-center gap-3">
+                            <span id="reStateSwatch" class="w-6 h-6 rounded-full bg-sky-400 shadow-[0_0_16px_rgba(56,189,248,0.85)] flex-shrink-0 transition-all"></span>
+                            <span id="reStateBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-500/15 border border-sky-400/40 text-sky-200 font-mono text-xs font-bold">
+                                Re⁰ (5d⁵ 6s²) • ~21,02 g/cm³ • Nóng chảy ~3.186 °C
+                            </span>
+                        </div>
+
+                        <h4 id="reStateTitle" class="text-xl font-bold text-white">
+                            Kim Loại Rheni Re⁰ (5d⁵ 6s²) — Siêu Hợp Kim Ni–Re &amp; Xúc Tác Pt–Re
+                        </h4>
+
+                        <p id="reStateDesc" class="text-sm text-slate-300 leading-relaxed">
+                            Ở trạng thái kim loại (<strong class="text-sky-300">Re⁰</strong>), cấu hình <strong class="font-mono text-indigo-300">[Xe] 4f¹⁴ 5d⁵ 6s²</strong> mang lại mật độ cao (<strong class="font-mono text-sky-300">~21,02 g/cm³</strong>), điểm nóng chảy <strong class="font-mono text-amber-300">~3.186 °C</strong> và hiệu quả phối hợp cao trong xúc tác <strong class="text-amber-300">Pt–Re</strong>.
+                        </p>
+
+                        <div class="p-4 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-1.5 text-xs font-mono">
+                            <div class="text-slate-400">Đặc trưng hóa học &amp; quang học:</div>
+                            <div id="reStateHighlight" class="text-sky-300 font-bold text-sm">Phản xạ kim loại cao vùng khả kiến–NIR • Bền nhiệt &amp; xúc tác</div>
+                            <div id="reStateNote" class="text-slate-400 font-sans pt-1">
+                                Bề mặt Re⁰ phản xạ mạnh ánh sáng khả kiến và tăng dần về phía cận hồng ngoại.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Biểu đồ đáp ứng phổ / quang học vùng 200–800 nm hỗ trợ di chuột hover -->
+                    <div class="lg:col-span-7 rounded-2xl bg-slate-950 border border-slate-800 p-4 sm:p-5 space-y-3">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                <div class="text-xs font-mono font-bold text-white">BIỂU ĐỒ ĐÁP ỨNG PHỔ &amp; QUANG HỌC (200 – 800 nm)</div>
+                                <div id="reSpecHoverReadout" class="text-[11px] font-mono text-sky-300 mt-0.5">
+                                    Di chuột (hover) qua biểu đồ để xem bước sóng (nm), dải màu/vùng phổ &amp; giải thích vật lý - quang học
+                                </div>
+                            </div>
+                            <span id="reSpecModeTag" class="px-2.5 py-1 rounded-lg bg-sky-500/15 border border-sky-400/35 text-sky-200 font-mono text-[11px] self-start sm:self-auto">
+                                Phổ quang học Re⁰ (200–800 nm)
+                            </span>
+                        </div>
+                        <canvas id="reSpectrumCanvas" class="w-full h-56 sm:h-64 block cursor-crosshair"></canvas>
+                        <div class="flex flex-wrap justify-between text-[11px] font-mono text-slate-400 pt-1">
+                            <span id="reCurveLegend" class="text-sky-300 font-bold">● Đường liền: Hệ số phản xạ tương đối của Re⁰ (5d⁵ 6s²)</span>
+                            <span class="text-amber-300">● Di chuột (hover) để xem nm, dải màu/vùng phổ &amp; giải thích</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4 (#lab) — PHÒNG THÍ NGHIỆM TƯƠNG TÁC HAI CHẾ ĐỘ -->
+        <section id="lab" class="scroll-mt-20">
+            <div class="rounded-3xl bg-gradient-to-br from-slate-900/95 via-slate-900/90 to-sky-950/30 glass-card border border-sky-500/35 p-6 sm:p-10 shadow-re75-alloy">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-slate-800">
+                    <div class="max-w-3xl">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-950/90 border border-sky-400/40 text-sky-300 text-xs font-mono mb-2.5">
+                            <i data-lucide="flask-conical" class="w-3.5 h-3.5"></i> PHÒNG THÍ NGHIỆM TƯƠNG TÁC RHENI (Re - 75)
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-white">
+                            Siêu Hợp Kim Ni–Re &amp; Chống Biến Dạng Rão (600 °C – 1.250 °C) | Xúc Tác Pt–Re &amp; Phản Ứng Oxi Hóa / Reforming (350 °C – 550 °C)
+                        </h2>
+                        <p class="text-slate-300 text-sm sm:text-base mt-1.5">
+                            Chuyển đổi giữa <strong class="text-sky-300">Chế độ A: Siêu hợp kim Ni–Re &amp; Chống biến dạng rão (600 °C – 1.250 °C)</strong> (điều chỉnh nhiệt độ làm việc và hàm lượng Re từ <span class="font-mono text-amber-300">0%</span> đến <span class="font-mono text-sky-300">6%</span> để theo dõi chỉ số chống biến dạng rão, kìm hãm khuếch tán và biên độ chịu nhiệt) và <strong class="text-amber-300">Chế độ B: Xúc tác Pt–Re &amp; Phản ứng oxi hóa / Reforming (350 °C – 550 °C)</strong> (điều chỉnh nhiệt độ vận hành và tỷ lệ/độ ổn định Pt–Re để theo dõi hiệu suất chuyển hóa và khả năng kháng đóng cốc).
+                        </p>
+                    </div>
+
+                    <!-- Bộ chuyển đổi 2 chế độ phòng thí nghiệm -->
+                    <div class="inline-flex rounded-2xl bg-slate-950 p-1.5 border border-slate-800 self-start">
+                        <button type="button" id="btnReLabA"
+                            class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-mono font-bold bg-sky-400 text-slate-950 shadow-re75-alloy transition-all cursor-pointer">
+                            Chế độ A: Ni–Re &amp; Rão (600–1.250 °C)
+                        </button>
+                        <button type="button" id="btnReLabB"
+                            class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-mono font-bold text-amber-300 hover:text-white transition-all cursor-pointer">
+                            Chế độ B: Xúc tác Pt–Re (350–550 °C)
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-6 items-stretch">
+                    <!-- Cột điều khiển & thông số -->
+                    <div class="lg:col-span-5 flex flex-col justify-between space-y-5">
+
+                        <!-- Bảng điều khiển Chế độ A: Siêu hợp kim Ni–Re & Chống biến dạng rão (600 °C – 1.250 °C) -->
+                        <div id="reCreepPanel" class="bg-slate-950/90 p-5 rounded-2xl border border-sky-500/30 space-y-4">
+                            <div>
+                                <div class="flex justify-between items-baseline mb-1.5">
+                                    <label for="reTempSlider" class="text-sm font-semibold text-white">Nhiệt độ làm việc (600 – 1.250 °C):</label>
+                                    <span id="reTempValue" class="text-xl font-mono font-extrabold text-amber-300">1.040 °C</span>
+                                </div>
+                                <input type="range" id="reTempSlider" min="600" max="1250" step="5" value="1040"
+                                    class="w-full h-2.5 rounded-lg appearance-none cursor-pointer bg-gradient-to-r from-sky-400 via-amber-400 to-rose-500 accent-white">
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between items-baseline mb-1.5">
+                                    <label for="reAlloySlider" class="text-sm font-semibold text-white">Hàm lượng Rheni trong siêu hợp kim Ni–Re (0 – 6%):</label>
+                                    <span id="reAlloyValue" class="text-xl font-mono font-extrabold text-sky-300">6,0% Re</span>
+                                </div>
+                                <input type="range" id="reAlloySlider" min="0" max="6" step="0.5" value="6"
+                                    class="w-full h-2.5 rounded-lg appearance-none cursor-pointer bg-gradient-to-r from-amber-400 via-indigo-400 to-sky-400 accent-white">
+                            </div>
+
+                            <div class="p-3.5 rounded-xl bg-sky-950/30 border border-sky-400/25 text-xs text-slate-300 space-y-1.5 font-mono">
+                                <div class="flex justify-between">
+                                    <span class="text-slate-400">Chống biến dạng rão (Creep):</span>
+                                    <span id="reCreepRatingReadout" class="text-sky-300 font-bold">Rất cao (+90 °C biên độ)</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-slate-400">Kìm hãm khuếch tán nguyên tử:</span>
+                                    <span id="reDiffusionReadout" class="text-amber-300 font-bold">Mạnh (Chậm khuếch tán pha γ/γ′)</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-slate-400">Trạng thái làm việc cánh tuabin:</span>
+                                    <span id="reSuitabilityReadout" class="text-emerald-300 font-bold">Phù hợp cao ở tải nhiệt lớn</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Bảng điều khiển Chế độ B: Xúc tác Pt–Re & Phản ứng oxi hóa / Reforming (350 °C – 550 °C) -->
+                        <div id="reCatPanel" class="hidden bg-slate-950/90 p-5 rounded-2xl border border-amber-500/35 space-y-4">
+                            <div>
+                                <div class="flex justify-between items-baseline mb-1.5">
+                                    <label for="reReactorTempSlider" class="text-sm font-semibold text-white">Nhiệt độ vận hành (350 – 550 °C):</label>
+                                    <span id="reReactorTempValue" class="text-xl font-mono font-extrabold text-amber-300">490 °C</span>
+                                </div>
+                                <input type="range" id="reReactorTempSlider" min="350" max="550" step="5" value="490"
+                                    class="w-full h-2.5 rounded-lg appearance-none cursor-pointer bg-gradient-to-r from-sky-400 via-amber-400 to-rose-500 accent-white">
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between items-baseline mb-1.5">
+                                    <label for="reRatioSlider" class="text-sm font-semibold text-white">Tỷ lệ / Độ ổn định xúc tác Pt–Re (10 – 100%):</label>
+                                    <span id="reRatioValue" class="text-lg font-mono font-extrabold text-sky-300">80%</span>
+                                </div>
+                                <input type="range" id="reRatioSlider" min="10" max="100" step="1" value="80"
+                                    class="w-full h-2.5 rounded-lg appearance-none cursor-pointer bg-gradient-to-r from-indigo-400 via-sky-400 to-amber-400 accent-white">
+                            </div>
+
+                            <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 text-xs space-y-1.5 font-mono">
+                                <div class="flex justify-between">
+                                    <span class="text-slate-400">Hiệu suất chuyển hóa reforming/oxi hóa:</span>
+                                    <span id="reCatConversionReadout" class="text-emerald-300 font-bold">Cao (~88% chuyển hóa)</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-slate-400">Kháng đóng cốc &amp; ổn định bề mặt:</span>
+                                    <span id="reCatCokingReadout" class="text-amber-300 font-bold">Rất tốt (Hạn chế cốc trên Pt)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Ghi chú khoa học của chế độ hiện tại -->
+                        <div id="re75LabNoteCard" class="p-4 rounded-2xl bg-slate-950/80 border border-slate-800 text-xs text-slate-300 leading-relaxed">
+                            <strong class="text-sky-300">Siêu hợp kim Ni–Re &amp; chống biến dạng rão:</strong> Khi tăng hàm lượng Re (0% → 6%), nguyên tử Rheni khuếch tán chậm trong nền niken giúp làm chậm biến dạng rão và tăng giới hạn chịu nhiệt ở vùng 600–1.250 °C.
+                        </div>
+                    </div>
+
+                    <!-- Cột Canvas mô phỏng thí nghiệm -->
+                    <div class="lg:col-span-7 flex flex-col">
+                        <div class="relative flex-1 rounded-2xl bg-slate-950 border border-slate-800 overflow-hidden min-h-[380px] sm:min-h-[430px]" id="re75-lab-canvas-wrapper">
+                            <canvas id="re75LabCanvas" class="w-full h-full block"></canvas>
+                            <div class="absolute bottom-3 left-3 right-3 flex flex-wrap justify-between items-center gap-2 pointer-events-none bg-slate-950/85 backdrop-blur-md px-3.5 py-2 rounded-xl border border-slate-800 text-[11px] font-mono">
+                                <span id="re75LabLeftTag" class="text-sky-300">CHẾ ĐỘ A: SIÊU HỢP KIM Ni–Re &amp; BIẾN DẠNG RÃO (600–1.250 °C)</span>
+                                <span id="re75LabRightTag" class="text-amber-300">CHỐNG RÃO, KHUẾCH TÁN &amp; BIÊN ĐỘ NHIỆT</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5 (#applications) — 4 NHÓM ỨNG DỤNG & BÀI TRẮC NGHIỆM 3 CÂU HỎI -->
+        <section id="applications" class="scroll-mt-20 space-y-16">
+            <!-- 4 nhóm ứng dụng tiêu biểu của Rheni -->
+            <div class="space-y-8">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white flex items-center gap-3">
+                        <span class="w-2 h-8 rounded-full bg-gradient-to-b from-sky-400 to-amber-400 shadow-re75-alloy"></span>
+                        4 Nhóm Ứng Dụng Tiêu Biểu Của Rheni (Re - 75)
+                    </h2>
+                    <p class="text-slate-400 text-sm sm:text-base mt-1">
+                        Từ siêu hợp kim cánh tuabin hàng không đến xúc tác Pt–Re &amp; hóa chất tinh khiết, dây tóc/đầu phát X-quang/cảm biến nhiệt độ cao, và đồng vị ¹⁸⁸Re &amp; địa hóa học ¹⁸⁷Re/¹⁸⁷Os.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="group rounded-2xl glass-card border border-slate-800 hover:border-sky-400/60 p-6 transition-all duration-300 hover:-translate-y-1">
+                        <div class="w-12 h-12 rounded-2xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-400 mb-5">
+                            <i data-lucide="plane" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">1. Siêu Hợp Kim Cánh Tuabin Hàng Không</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">
+                            Hợp kim hóa với Rheni (<strong class="text-sky-300">Ni–Re</strong>) tăng cường độ bền nhiệt và khả năng chống biến dạng rão cho cánh tuabin động cơ phản lực và tên lửa hoạt động ở nhiệt độ rất cao.
+                        </p>
+                    </div>
+
+                    <div class="group rounded-2xl glass-card border border-slate-800 hover:border-amber-400/60 p-6 transition-all duration-300 hover:-translate-y-1">
+                        <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-amber-400 mb-5">
+                            <i data-lucide="flame" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">2. Xúc Tác Pt–Re &amp; Hóa Chất Tinh Khiết</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">
+                            Hệ xúc tác <strong class="text-amber-300">Pt–Re</strong> dùng trong reforming xúc tác lọc hóa dầu giúp nâng chất lượng nhiên liệu và giảm đóng cốc, cùng các hợp chất tinh khiết như <strong class="font-mono text-sky-300">ReO₄⁻ / Re₂O₇</strong>.
+                        </p>
+                    </div>
+
+                    <div class="group rounded-2xl glass-card border border-slate-800 hover:border-indigo-400/60 p-6 transition-all duration-300 hover:-translate-y-1">
+                        <div class="w-12 h-12 rounded-2xl bg-indigo-500/15 border border-indigo-400/30 flex items-center justify-center text-indigo-400 mb-5">
+                            <i data-lucide="thermometer" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">3. Dây Tóc, Đầu Phát X-Quang &amp; Cảm Biến Nhiệt Độ Cao</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">
+                            Điểm nóng chảy <strong class="font-mono text-amber-300">~3.186 °C</strong> và khối lượng riêng <strong class="font-mono text-sky-300">~21,02 g/cm³</strong> hỗ trợ dây tóc/linh kiện chân không, bia/đầu phát tia X và cặp nhiệt điện <strong class="text-indigo-300">W–Re</strong> đo nhiệt độ cực cao.
+                        </p>
+                    </div>
+
+                    <div class="group rounded-2xl glass-card border border-slate-800 hover:border-sky-400/60 p-6 transition-all duration-300 hover:-translate-y-1">
+                        <div class="w-12 h-12 rounded-2xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-400 mb-5">
+                            <i data-lucide="activity" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">4. Đồng Vị ¹⁸⁸Re &amp; Địa Hóa Học ¹⁸⁷Re/¹⁸⁷Os</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">
+                            Đồng vị phóng xạ trị liệu <strong class="text-sky-300">¹⁸⁸Re</strong> ứng dụng trong y học hạt nhân, trong khi hệ đồng vị <strong class="font-mono text-amber-300">¹⁸⁷Re/¹⁸⁷Os</strong> dùng làm đồng hồ địa hóa học định tuổi quặng và nghiên cứu tiến hóa vỏ Trái Đất.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bài trắc nghiệm 3 câu hỏi về Rheni -->
+            <div class="rounded-3xl glass-card border border-slate-800 p-6 sm:p-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-800">
+                    <div>
+                        <span class="text-xs font-mono text-sky-400 uppercase tracking-wider">Trắc nghiệm tương tác</span>
+                        <h3 class="text-xl sm:text-2xl font-bold text-white mt-0.5">
+                            Bài Trắc Nghiệm 3 Câu Hỏi Về Nguyên Tố Rheni (Re - 75)
+                        </h3>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="px-4 py-2 rounded-xl bg-slate-950 border border-slate-800 font-mono text-sm">
+                            Điểm: <span id="re75QuizScore" class="text-sky-400 font-bold">0 / 3</span>
+                        </div>
+                        <button type="button" id="resetRe75QuizBtn"
+                            class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-mono text-slate-200 transition-colors cursor-pointer">
+                            Làm lại
+                        </button>
+                    </div>
+                </div>
+
+                <div id="re75QuizContainer" class="grid grid-cols-1 lg:grid-cols-3 gap-6 pt-6">
+                    <!-- Câu hỏi được render bởi JavaScript -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER KHOA HỌC NGẮN GỌN BẰNG TIẾNG VIỆT -->
+    <footer class="relative z-10 border-t border-slate-800/90 bg-slate-950 mt-16 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-400 font-mono">
+            <div class="flex items-center gap-2.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-r from-sky-400 to-amber-400 animate-pulse"></span>
+                <span>Re-75 · RHENIUM / RHENI (¹⁸⁵Re ~37,40% • ¹⁸⁷Re ~62,60%) • SIÊU HỢP KIM Ni–Re &amp; XÚC TÁC Pt–Re</span>
+            </div>
+            <div class="text-slate-500 text-center sm:text-right">
+                Z = 75 • ~186,207 u • [Xe] 4f¹⁴ 5d⁵ 6s² • ~21,02 g/cm³ • Nóng chảy ~3.186 °C / Sôi ~5.596 °C
+            </div>
+        </div>
+    </footer>
+
+    <!-- MÃ JAVASCRIPT TƯƠNG TÁC -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                window.lucide.createIcons();
+            }
+
+            // =========================================================================
+            // 1. THẺ TUẦN HOÀN TƯƠNG TÁC Re - 75
+            // Chế độ A: Siêu hợp kim Ni–Re (Re⁰ & chống biến dạng rão / khuếch tán)
+            // Chế độ B: Xúc tác Pt–Re & Hóa trị (Re⁴⁺ / Re⁷⁺)
+            // =========================================================================
+            const re75PeriodicCard = document.getElementById('re75PeriodicCard');
+            const cardZ75 = document.getElementById('cardZ75');
+            const cardModeBadge75 = document.getElementById('cardModeBadge75');
+            const cardSymbolRe75 = document.getElementById('cardSymbolRe75');
+            const cardSub75 = document.getElementById('cardSub75');
+            const cardMeta75 = document.getElementById('cardMeta75');
+            let isAlloyCard = true;
+
+            function toggleRe75CardMode() {
+                isAlloyCard = !isAlloyCard;
+                if (isAlloyCard) {
+                    re75PeriodicCard.className = 'relative cursor-pointer select-none w-72 sm:w-80 p-6 rounded-3xl glass-card border-2 border-sky-400/65 shadow-re75-alloy transition-all duration-500 hover:scale-[1.02]';
+                    cardZ75.className = 'font-mono text-4xl font-extrabold text-sky-300 transition-colors';
+                    cardModeBadge75.className = 'inline-block px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-200 font-mono text-[11px] border border-sky-400/40 transition-all';
+                    cardModeBadge75.textContent = 'Chế độ A: Siêu hợp kim Ni–Re';
+                    cardSymbolRe75.className = 'text-8xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-white via-sky-200 to-indigo-300 drop-shadow-[0_0_20px_rgba(56,189,248,0.65)] transition-all duration-500';
+                    cardSub75.className = 'text-xs font-mono text-sky-300 mt-1.5';
+                    cardSub75.textContent = 'Re⁰ • Chống biến dạng rão & khuếch tán • ~3.186 °C';
+                    cardMeta75.className = 'text-sky-300 font-bold text-sm';
+                    cardMeta75.textContent = 'Re⁰ • ~21,02 g/cm³';
+                } else {
+                    re75PeriodicCard.className = 'relative cursor-pointer select-none w-72 sm:w-80 p-6 rounded-3xl glass-card border-2 border-amber-400/65 shadow-re75-cat transition-all duration-500 hover:scale-[1.02]';
+                    cardZ75.className = 'font-mono text-4xl font-extrabold text-amber-300 transition-colors';
+                    cardModeBadge75.className = 'inline-block px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-200 font-mono text-[11px] border border-amber-400/40 transition-all';
+                    cardModeBadge75.textContent = 'Chế độ B: Xúc tác Pt–Re & Hóa trị';
+                    cardSymbolRe75.className = 'text-8xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-white via-amber-200 to-sky-300 drop-shadow-[0_0_20px_rgba(245,158,11,0.65)] transition-all duration-500';
+                    cardSub75.className = 'text-xs font-mono text-amber-300 mt-1.5';
+                    cardSub75.textContent = 'Xúc tác Pt–Re • Re⁴⁺ (ReO₂) • Re⁷⁺ (ReO₄⁻ / Re₂O₇)';
+                    cardMeta75.className = 'text-amber-300 font-bold text-sm';
+                    cardMeta75.textContent = 'Pt–Re • Re⁴⁺ / Re⁷⁺';
+                }
+            }
+
+            re75PeriodicCard.addEventListener('click', toggleRe75CardMode);
+            re75PeriodicCard.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    toggleRe75CardMode();
+                }
+            });
+
+
+            // =========================================================================
+            // 2. MÔ HÌNH NGUYÊN TỬ ¹⁸⁵Re (75p + 110n, 6 LỚP VỎ K:2, L:8, M:18, N:32, O:13, P:2)
+            // =========================================================================
+            const atomCanvas = document.getElementById('re75AtomCanvas');
+            const aCtx = atomCanvas.getContext('2d');
+            const atomWrapper = document.getElementById('re75-atom-wrapper');
+
+            const re75PulseBtn = document.getElementById('re75PulseBtn');
+            const re75PlayPauseBtn = document.getElementById('re75PlayPauseBtn');
+            const re75PlayPauseIcon = document.getElementById('re75PlayPauseIcon');
+            const re75PlayPauseText = document.getElementById('re75PlayPauseText');
+            const re75SpeedSlider = document.getElementById('re75SpeedSlider');
+            const re75SpeedValue = document.getElementById('re75SpeedValue');
+            const toggleRe75OrbitsBtn = document.getElementById('toggleRe75OrbitsBtn');
+            const toggleRe75OrbitsKnob = document.getElementById('toggleRe75OrbitsKnob');
+            const toggleRe75ValenceBtn = document.getElementById('toggleRe75ValenceBtn');
+            const toggleRe75ValenceKnob = document.getElementById('toggleRe75ValenceKnob');
+            const toggleRe753DBtn = document.getElementById('toggleRe753DBtn');
+            const re75ValenceHud = document.getElementById('re75ValenceHud');
+            const re75ShellDetail = document.getElementById('re75ShellDetail');
+
+            let re75AtomPlaying = true;
+            let re75Speed = 1.0;
+            let showRe75Orbits = true;
+            let showRe75Valence = true;
+            let re75Is3D = true;
+            let lastRe75AtomTs = 0;
+            let re75SimTime = 0;
+            let highlightedReShell = 'O';
+
+            // Phân bố electron Rheni (Z = 75): K:2, L:8, M:18, N:32 (4f14 đầy), O:13 (5d5 hóa trị), P:2 (6s2 hóa trị) = 75
+            const re75Shells = [
+                { name: 'K', count: 2,  radiusRatio: 0.16, speed: 2.50, tiltY: 0.44, angle: 0.22 },
+                { name: 'L', count: 8,  radiusRatio: 0.30, speed: 2.00, tiltY: 0.44, angle: -0.30 },
+                { name: 'M', count: 18, radiusRatio: 0.45, speed: 1.60, tiltY: 0.44, angle: 0.42 },
+                { name: 'N', count: 32, radiusRatio: 0.61, speed: 1.25, tiltY: 0.44, angle: -0.20 },
+                { name: 'O', count: 13, radiusRatio: 0.77, speed: 0.98, tiltY: 0.44, angle: 0.34 },
+                { name: 'P', count: 2,  radiusRatio: 0.91, speed: 0.78, tiltY: 0.44, angle: -0.14 }
+            ];
+
+            const reShellInfoMap = {
+                K: '<strong class="text-sky-300 font-mono">Lớp K (n=1 • 2 e⁻ — 1s²):</strong> Lớp vỏ sát hạt nhân ¹⁸⁵Re (+75 proton) bão hòa đủ 2 electron.',
+                L: '<strong class="text-sky-300 font-mono">Lớp L (n=2 • 8 e⁻ — 2s² 2p⁶):</strong> Lớp vỏ bên trong bão hòa bền vững.',
+                M: '<strong class="text-sky-300 font-mono">Lớp M (n=3 • 18 e⁻ — 3s² 3p⁶ 3d¹⁰):</strong> Lớp vỏ đầy đủ 18 electron.',
+                N: '<strong class="text-indigo-300 font-mono">Lớp N (n=4 • 32 e⁻ — Phân lớp 4f¹⁴ bão hòa):</strong> Phân lớp 4f lấp đầy 14 electron; khả năng chắn hạt nhân kém hơn góp phần làm khối lượng riêng lên tới <span class="font-mono text-sky-300">~21,02 g/cm³</span>.',
+                O: '<strong class="text-sky-300 font-mono">Lớp O (n=5 • 13 e⁻ — 5s² 5p⁶ 5d⁵):</strong> Năm electron bán bão hòa <span class="font-mono text-sky-300">5d⁵</span> cùng cặp <span class="font-mono text-amber-300">6s²</span> tạo dải hóa trị phong phú (từ <span class="font-mono text-indigo-300">Re⁴⁺ / ReO₂</span> đến <span class="font-mono text-amber-300">Re⁷⁺ / ReO₄⁻ / Re₂O₇</span>) và khả năng tương tác bề mặt xúc tác Pt–Re ngay sau phân lớp <span class="font-mono text-indigo-300">4f¹⁴</span> đã lấp đầy.',
+                P: '<strong class="text-amber-300 font-mono">Lớp P (n=6 • 2 e⁻ — 6s² hóa trị):</strong> Hai electron lớp ngoài cùng tham gia liên kết kim loại và hóa trị đặc trưng Nhóm 7.'
+            };
+
+            function syncReShellButtons() {
+                document.querySelectorAll('.re-shell-btn').forEach(btn => {
+                    const key = btn.getAttribute('data-re-shell');
+                    const active = key === highlightedReShell;
+                    if (key === 'N') {
+                        btn.className = active
+                            ? 're-shell-btn p-1.5 rounded-lg bg-indigo-950/90 border-2 border-indigo-300 transition-all cursor-pointer'
+                            : 're-shell-btn p-1.5 rounded-lg bg-indigo-950/60 border border-indigo-400/50 hover:border-indigo-300 transition-all cursor-pointer';
+                    } else if (key === 'O') {
+                        btn.className = active
+                            ? 're-shell-btn p-1.5 rounded-lg bg-sky-950/90 border-2 border-sky-300 transition-all cursor-pointer'
+                            : 're-shell-btn p-1.5 rounded-lg bg-sky-950/60 border border-sky-400/50 hover:border-sky-300 transition-all cursor-pointer';
+                    } else if (key === 'P') {
+                        btn.className = active
+                            ? 're-shell-btn p-1.5 rounded-lg bg-amber-950/90 border-2 border-amber-300 transition-all cursor-pointer'
+                            : 're-shell-btn p-1.5 rounded-lg bg-amber-950/60 border border-amber-400/50 hover:border-amber-300 transition-all cursor-pointer';
+                    } else {
+                        btn.className = active
+                            ? 're-shell-btn p-1.5 rounded-lg bg-slate-800 border-2 border-sky-400 transition-all cursor-pointer'
+                            : 're-shell-btn p-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-sky-400/60 transition-all cursor-pointer';
+                    }
+                });
+            }
+
+            document.querySelectorAll('.re-shell-btn').forEach(btn => {
+                const key = btn.getAttribute('data-re-shell');
+                btn.addEventListener('click', () => {
+                    highlightedReShell = key;
+                    syncReShellButtons();
+                    if (reShellInfoMap[key]) {
+                        re75ShellDetail.innerHTML = reShellInfoMap[key];
+                    }
+                });
+            });
+
+            // Hạt nhân Re-185: 75 proton + 110 neutron = 185 nucleon
+            const re75Nucleons = [];
+            const totalRe75Nucleons = 185;
+            for (let i = 0; i < totalRe75Nucleons; i++) {
+                const phi = Math.acos(1 - 2 * (i + 0.5) / totalRe75Nucleons);
+                const theta = Math.PI * (1 + Math.sqrt(5)) * i;
+                const rLayer = Math.cbrt((i + 1) / totalRe75Nucleons);
+                re75Nucleons.push({
+                    x: Math.sin(phi) * Math.cos(theta) * rLayer,
+                    y: Math.sin(phi) * Math.sin(theta) * rLayer,
+                    z: Math.cos(phi) * rLayer,
+                    isProton: i < 75,
+                    phase: i * 0.67
+                });
+            }
+            for (let i = re75Nucleons.length - 1; i > 0; i--) {
+                const j = (i * 75 + 23) % (i + 1);
+                const tmp = re75Nucleons[i].isProton;
+                re75Nucleons[i].isProton = re75Nucleons[j].isProton;
+                re75Nucleons[j].isProton = tmp;
+            }
+
+            const re75Pulses = [];
+
+            function spawnPhotonValencePulse(count = 16) {
+                const dpr = window.devicePixelRatio || 1;
+                const width = atomCanvas.width / dpr;
+                const height = atomCanvas.height / dpr;
+                const cx = width / 2;
+                const cy = height / 2;
+                const maxR = Math.min(width, height) * 0.45;
+                for (let k = 0; k < count; k++) {
+                    const ang = (k / count) * Math.PI * 2 + Math.random() * 0.25;
+                    re75Pulses.push({
+                        x: cx + Math.cos(ang) * maxR * 0.85,
+                        y: cy + Math.sin(ang) * maxR * 0.85 * (re75Is3D ? 0.44 : 1),
+                        vx: Math.cos(ang) * 165,
+                        vy: Math.sin(ang) * 165,
+                        angle: ang,
+                        life: 1.0,
+                        phase: k * 0.4,
+                        isAmber: k % 2 === 0
+                    });
+                }
+            }
+
+            re75PulseBtn.addEventListener('click', () => spawnPhotonValencePulse(18));
+
+            function resizeRe75AtomCanvas() {
+                const rect = atomWrapper.getBoundingClientRect();
+                const dpr = window.devicePixelRatio || 1;
+                atomCanvas.width = rect.width * dpr;
+                atomCanvas.height = rect.height * dpr;
+                aCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+            window.addEventListener('resize', resizeRe75AtomCanvas);
+            resizeRe75AtomCanvas();
+
+            re75PlayPauseBtn.addEventListener('click', () => {
+                re75AtomPlaying = !re75AtomPlaying;
+                re75PlayPauseIcon.setAttribute('data-lucide', re75AtomPlaying ? 'pause' : 'play');
+                re75PlayPauseText.textContent = re75AtomPlaying ? 'Tạm dừng' : 'Tiếp tục';
+                if (window.lucide) window.lucide.createIcons();
+            });
+
+            re75SpeedSlider.addEventListener('input', (e) => {
+                re75Speed = parseFloat(e.target.value);
+                re75SpeedValue.textContent = re75Speed.toFixed(1) + 'x';
+            });
+
+            toggleRe75OrbitsBtn.addEventListener('click', () => {
+                showRe75Orbits = !showRe75Orbits;
+                toggleRe75OrbitsBtn.setAttribute('aria-pressed', showRe75Orbits);
+                toggleRe75OrbitsBtn.classList.toggle('bg-sky-400', showRe75Orbits);
+                toggleRe75OrbitsBtn.classList.toggle('bg-slate-700', !showRe75Orbits);
+                toggleRe75OrbitsKnob.classList.toggle('translate-x-5', showRe75Orbits);
+                toggleRe75OrbitsKnob.classList.toggle('translate-x-0', !showRe75Orbits);
+            });
+
+            toggleRe75ValenceBtn.addEventListener('click', () => {
+                showRe75Valence = !showRe75Valence;
+                toggleRe75ValenceBtn.setAttribute('aria-pressed', showRe75Valence);
+                toggleRe75ValenceBtn.classList.toggle('bg-amber-400', showRe75Valence);
+                toggleRe75ValenceBtn.classList.toggle('bg-slate-700', !showRe75Valence);
+                toggleRe75ValenceKnob.classList.toggle('translate-x-5', showRe75Valence);
+                toggleRe75ValenceKnob.classList.toggle('translate-x-0', !showRe75Valence);
+                re75ValenceHud.textContent = showRe75Valence
+                    ? 'HÓA TRỊ 5d⁵ & 6s² (NGOÀI 4f¹⁴) • XUNG HÓA TRỊ & PHOTON: ĐANG BẬT'
+                    : 'HÓA TRỊ 5d⁵ & 6s² (NGOÀI 4f¹⁴) • XUNG HÓA TRỊ & PHOTON: ĐÃ TẮT';
+                re75ValenceHud.className = showRe75Valence ? 'text-amber-300' : 'text-slate-500';
+            });
+
+            toggleRe753DBtn.addEventListener('click', () => {
+                re75Is3D = !re75Is3D;
+                toggleRe753DBtn.textContent = re75Is3D ? 'Phép chiếu: 3D' : 'Phép chiếu: 2D';
+            });
+
+            function renderRe75Atom(timestamp) {
+                if (!lastRe75AtomTs) lastRe75AtomTs = timestamp;
+                const dt = Math.min(0.05, (timestamp - lastRe75AtomTs) / 1000);
+                lastRe75AtomTs = timestamp;
+                if (re75AtomPlaying) {
+                    re75SimTime += dt * re75Speed;
+                }
+
+                const dpr = window.devicePixelRatio || 1;
+                const width = atomCanvas.width / dpr;
+                const height = atomCanvas.height / dpr;
+                const cx = width / 2;
+                const cy = height / 2;
+                const maxR = Math.min(width, height) * 0.45;
+
+                aCtx.clearRect(0, 0, width, height);
+
+                if (showRe75Valence) {
+                    const pulse = 0.85 + 0.15 * Math.sin(timestamp * 0.0036);
+                    const aura = aCtx.createRadialGradient(cx, cy, 8, cx, cy, maxR * 0.96);
+                    aura.addColorStop(0, `rgba(56, 189, 248, ${0.18 * pulse})`);
+                    aura.addColorStop(0.58, `rgba(251, 191, 36, ${0.12 * pulse})`);
+                    aura.addColorStop(1, 'rgba(2, 6, 23, 0)');
+                    aCtx.fillStyle = aura;
+                    aCtx.fillRect(0, 0, width, height);
+
+                    if (re75AtomPlaying && Math.random() < 0.09 * Math.min(2, re75Speed)) {
+                        const ang = Math.random() * Math.PI * 2;
+                        re75Pulses.push({
+                            x: cx + Math.cos(ang) * maxR * 0.86,
+                            y: cy + Math.sin(ang) * maxR * 0.86 * (re75Is3D ? 0.44 : 1),
+                            vx: Math.cos(ang) * 140,
+                            vy: Math.sin(ang) * 140,
+                            angle: ang,
+                            life: 1.0,
+                            phase: 0,
+                            isAmber: Math.random() > 0.45
+                        });
+                    }
+                }
+
+                for (let i = re75Pulses.length - 1; i >= 0; i--) {
+                    const p = re75Pulses[i];
+                    if (re75AtomPlaying) {
+                        p.x += p.vx * dt;
+                        p.y += p.vy * dt;
+                        p.life -= dt * 0.95;
+                        p.phase += dt * 22;
+                    }
+                    if (p.life <= 0) {
+                        re75Pulses.splice(i, 1);
+                        continue;
+                    }
+
+                    aCtx.save();
+                    aCtx.translate(p.x, p.y);
+                    aCtx.rotate(p.angle);
+                    aCtx.beginPath();
+                    for (let wx = -12; wx <= 12; wx += 2) {
+                        const wy = Math.sin(wx * 0.45 - p.phase) * 3.5;
+                        if (wx === -12) aCtx.moveTo(wx, wy);
+                        else aCtx.lineTo(wx, wy);
+                    }
+                    aCtx.strokeStyle = p.isAmber
+                        ? `rgba(251, 191, 36, ${p.life})`
+                        : `rgba(56, 189, 248, ${p.life})`;
+                    aCtx.lineWidth = 2;
+                    aCtx.shadowBlur = 10;
+                    aCtx.shadowColor = p.isAmber ? '#fbbf24' : '#38bdf8';
+                    aCtx.stroke();
+                    aCtx.restore();
+                }
+
+                const drawList = [];
+
+                re75Shells.forEach((shell, sIdx) => {
+                    const r = maxR * shell.radiusRatio;
+                    const tiltY = re75Is3D ? shell.tiltY : 1.0;
+                    const rot = re75Is3D ? shell.angle : 0;
+                    const isSelectedShell = shell.name === highlightedReShell;
+
+                    if (showRe75Orbits) {
+                        aCtx.save();
+                        aCtx.translate(cx, cy);
+                        aCtx.rotate(rot);
+                        aCtx.scale(1, tiltY);
+                        aCtx.beginPath();
+                        aCtx.arc(0, 0, r, 0, Math.PI * 2);
+                        if (isSelectedShell) {
+                            aCtx.strokeStyle = 'rgba(251, 191, 36, 0.78)';
+                            aCtx.lineWidth = 2.4;
+                        } else if (sIdx === 4 || sIdx === 5) {
+                            aCtx.strokeStyle = 'rgba(56, 189, 248, 0.42)';
+                            aCtx.lineWidth = 1.6;
+                        } else if (sIdx === 3) {
+                            aCtx.strokeStyle = 'rgba(129, 140, 248, 0.32)';
+                            aCtx.lineWidth = 1.3;
+                        } else {
+                            aCtx.strokeStyle = 'rgba(148, 163, 184, 0.16)';
+                            aCtx.lineWidth = 1;
+                        }
+                        aCtx.stroke();
+                        aCtx.restore();
+                    }
+
+                    const dir = sIdx % 2 === 0 ? 1 : -1;
+                    for (let e = 0; e < shell.count; e++) {
+                        const baseAngle = (e / shell.count) * Math.PI * 2;
+                        const theta = baseAngle + re75SimTime * shell.speed * dir;
+
+                        const lx = Math.cos(theta) * r;
+                        const ly = Math.sin(theta) * r * tiltY;
+                        const rx = lx * Math.cos(rot) - ly * Math.sin(rot);
+                        const ry = lx * Math.sin(rot) + ly * Math.cos(rot);
+                        const zDepth = re75Is3D ? Math.sin(theta) * r : 4;
+
+                        // 5 electron hóa trị 5d5 trên lớp O (sIdx === 4 && e < 5), 2 electron 6s2 trên lớp P (sIdx === 5), và 14 electron 4f14 bão hòa trên lớp N (sIdx === 3 && e < 14)
+                        const is5d5 = sIdx === 4 && e < 5;
+                        const is6s2 = sIdx === 5;
+                        const is4f14 = sIdx === 3 && e < 14;
+
+                        drawList.push({
+                            type: 'electron',
+                            x: cx + rx,
+                            y: cy + ry,
+                            z: zDepth,
+                            is5d5,
+                            is6s2,
+                            is4f14,
+                            isSelectedShell
+                        });
+                    }
+                });
+
+                // Hạt nhân Re-185 dao động nhiệt nhẹ tại tâm
+                const vibAmp = re75AtomPlaying ? 1.1 : 0;
+                const nVibX = Math.sin(timestamp * 0.025) * vibAmp;
+                const nVibY = Math.cos(timestamp * 0.030) * vibAmp;
+                drawList.push({
+                    type: 'nucleus',
+                    x: cx + nVibX,
+                    y: cy + nVibY,
+                    z: 0,
+                    radius: Math.max(15, maxR * 0.095)
+                });
+
+                drawList.sort((a, b) => a.z - b.z);
+
+                drawList.forEach(item => {
+                    if (item.type === 'nucleus') {
+                        const nGlow = aCtx.createRadialGradient(item.x, item.y, 2, item.x, item.y, item.radius * 2.2);
+                        nGlow.addColorStop(0, 'rgba(56, 189, 248, 0.50)');
+                        nGlow.addColorStop(0.55, 'rgba(251, 191, 36, 0.22)');
+                        nGlow.addColorStop(1, 'rgba(2, 6, 23, 0)');
+                        aCtx.fillStyle = nGlow;
+                        aCtx.beginPath();
+                        aCtx.arc(item.x, item.y, item.radius * 2.2, 0, Math.PI * 2);
+                        aCtx.fill();
+
+                        const rotNuc = re75SimTime * 0.5;
+                        const sortedNuc = re75Nucleons.map(n => {
+                            const nx = n.x * Math.cos(rotNuc) - n.z * Math.sin(rotNuc);
+                            const nz = n.x * Math.sin(rotNuc) + n.z * Math.cos(rotNuc);
+                            return { ...n, rx: nx, rz: nz };
+                        }).sort((a, b) => a.rz - b.rz);
+
+                        sortedNuc.forEach(n => {
+                            const jx = Math.sin(timestamp * 0.02 + n.phase) * (vibAmp * 0.45);
+                            const jy = Math.cos(timestamp * 0.023 + n.phase) * (vibAmp * 0.45);
+                            const px = item.x + n.rx * item.radius + jx;
+                            const py = item.y + n.y * item.radius + jy;
+                            const pSize = Math.max(2.1, item.radius * 0.20);
+
+                            aCtx.beginPath();
+                            aCtx.arc(px, py, pSize, 0, Math.PI * 2);
+                            if (n.isProton) {
+                                aCtx.fillStyle = n.rz > 0 ? '#38bdf8' : '#0284c7';
+                            } else {
+                                aCtx.fillStyle = n.rz > 0 ? '#e2e8f0' : '#64748b';
+                            }
+                            aCtx.fill();
+                        });
+                    } else {
+                        const scale = re75Is3D ? (1 + (item.z / maxR) * 0.20) : 1;
+                        const valenceActive = showRe75Valence && (item.is5d5 || item.is6s2);
+                        const highlight = valenceActive || (showRe75Valence && item.is4f14) || item.isSelectedShell;
+                        const eRad = Math.max(2.3, (valenceActive ? 4.8 : (highlight ? 3.8 : 2.9)) * scale);
+
+                        if (valenceActive) {
+                            aCtx.shadowBlur = 16;
+                            aCtx.shadowColor = item.is6s2 ? '#fbbf24' : '#38bdf8';
+                            aCtx.fillStyle = item.is6s2 ? '#fde68a' : '#bae6fd';
+                        } else if (highlight) {
+                            aCtx.shadowBlur = 10;
+                            aCtx.shadowColor = '#818cf8';
+                            aCtx.fillStyle = '#c7d2fe';
+                        } else {
+                            aCtx.shadowBlur = 5;
+                            aCtx.shadowColor = '#bae6fd';
+                            aCtx.fillStyle = '#e0f2fe';
+                        }
+
+                        aCtx.beginPath();
+                        aCtx.arc(item.x, item.y, eRad, 0, Math.PI * 2);
+                        aCtx.fill();
+                        aCtx.shadowBlur = 0;
+                    }
+                });
+
+                requestAnimationFrame(renderRe75Atom);
+            }
+            requestAnimationFrame(renderRe75Atom);
+
+
+            // =========================================================================
+            // 3. TAB & THẺ SO SÁNH ("Re⁰ (5d⁵ 6s²)", "Re⁴⁺ / ReO₂", "Re⁷⁺ / ReO₄⁻ / Re₂O₇")
+            // & BIỂU ĐỒ ĐÁP ỨNG PHỔ / QUANG HỌC (200–800 nm)
+            // =========================================================================
+            const btnReTab0 = document.getElementById('btnReTab0');
+            const btnReTab4 = document.getElementById('btnReTab4');
+            const btnReTab7 = document.getElementById('btnReTab7');
+            const reCard0 = document.getElementById('reCard0');
+            const reCard4 = document.getElementById('reCard4');
+            const reCard7 = document.getElementById('reCard7');
+
+            const reStateSwatch = document.getElementById('reStateSwatch');
+            const reStateBadge = document.getElementById('reStateBadge');
+            const reStateTitle = document.getElementById('reStateTitle');
+            const reStateDesc = document.getElementById('reStateDesc');
+            const reStateHighlight = document.getElementById('reStateHighlight');
+            const reStateNote = document.getElementById('reStateNote');
+            const reSpecHoverReadout = document.getElementById('reSpecHoverReadout');
+            const reSpecModeTag = document.getElementById('reSpecModeTag');
+            const reCurveLegend = document.getElementById('reCurveLegend');
+            const reSpecCanvas = document.getElementById('reSpectrumCanvas');
+            const sCtx = reSpecCanvas.getContext('2d');
+
+            let activeReTab = 're0'; // 're0' | 're4' | 're7'
+            let reHoverWl = 480;
+
+            function syncReTabsAndCards() {
+                btnReTab0.className = activeReTab === 're0'
+                    ? 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold bg-sky-400 text-slate-950 transition-all cursor-pointer'
+                    : 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold text-sky-300 hover:text-white transition-all cursor-pointer';
+
+                btnReTab4.className = activeReTab === 're4'
+                    ? 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold bg-indigo-400 text-slate-950 transition-all cursor-pointer'
+                    : 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold text-indigo-300 hover:text-white transition-all cursor-pointer';
+
+                btnReTab7.className = activeReTab === 're7'
+                    ? 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold bg-amber-400 text-slate-950 transition-all cursor-pointer'
+                    : 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold text-amber-300 hover:text-white transition-all cursor-pointer';
+
+                reCard0.className = activeReTab === 're0'
+                    ? 'p-4 rounded-2xl bg-slate-950/90 border-2 border-sky-400 transition-all space-y-1.5 cursor-pointer'
+                    : 'p-4 rounded-2xl bg-slate-950/90 border border-slate-800 hover:border-sky-400/50 transition-all space-y-1.5 cursor-pointer';
+
+                reCard4.className = activeReTab === 're4'
+                    ? 'p-4 rounded-2xl bg-slate-950/90 border-2 border-indigo-400 transition-all space-y-1.5 cursor-pointer'
+                    : 'p-4 rounded-2xl bg-slate-950/90 border border-slate-800 hover:border-indigo-400/50 transition-all space-y-1.5 cursor-pointer';
+
+                reCard7.className = activeReTab === 're7'
+                    ? 'p-4 rounded-2xl bg-slate-950/90 border-2 border-amber-400 transition-all space-y-1.5 cursor-pointer'
+                    : 'p-4 rounded-2xl bg-slate-950/90 border border-slate-800 hover:border-amber-400/50 transition-all space-y-1.5 cursor-pointer';
+            }
+
+            function selectReOxTab(mode) {
+                activeReTab = mode;
+                syncReTabsAndCards();
+                if (mode === 're0') {
+                    reStateSwatch.className = 'w-6 h-6 rounded-full bg-sky-400 shadow-[0_0_16px_rgba(56,189,248,0.85)] flex-shrink-0 transition-all';
+                    reStateBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-500/15 border border-sky-400/40 text-sky-200 font-mono text-xs font-bold';
+                    reStateBadge.textContent = 'Re⁰ (5d⁵ 6s²) • ~21,02 g/cm³ • Nóng chảy ~3.186 °C';
+                    reStateTitle.textContent = 'Kim Loại Rheni Re⁰ (5d⁵ 6s²) — Siêu Hợp Kim Ni–Re & Xúc Tác Pt–Re';
+                    reStateDesc.innerHTML = 'Ở trạng thái kim loại (<strong class="text-sky-300">Re⁰</strong>), cấu hình <strong class="font-mono text-indigo-300">[Xe] 4f¹⁴ 5d⁵ 6s²</strong> mang lại mật độ cao (<strong class="font-mono text-sky-300">~21,02 g/cm³</strong>), điểm nóng chảy <strong class="font-mono text-amber-300">~3.186 °C</strong> và hiệu quả phối hợp cao trong xúc tác <strong class="text-amber-300">Pt–Re</strong>.';
+                    reStateHighlight.textContent = 'Phản xạ kim loại cao vùng khả kiến–NIR • Bền nhiệt & xúc tác';
+                    reStateNote.textContent = 'Bề mặt Re⁰ phản xạ mạnh ánh sáng khả kiến và tăng dần về phía cận hồng ngoại.';
+                    reSpecModeTag.textContent = 'Phổ quang học Re⁰ (200–800 nm)';
+                    reCurveLegend.textContent = '● Đường liền: Hệ số phản xạ tương đối của Re⁰ (5d⁵ 6s²)';
+                    reCurveLegend.className = 'text-sky-300 font-bold';
+                } else if (mode === 're4') {
+                    reStateSwatch.className = 'w-6 h-6 rounded-full bg-indigo-400 shadow-[0_0_16px_rgba(129,140,248,0.85)] flex-shrink-0 transition-all';
+                    reStateBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/15 border border-indigo-400/40 text-indigo-200 font-mono text-xs font-bold';
+                    reStateBadge.textContent = 'Re⁴⁺ / ReO₂ • Hóa trị +4 • Dẫn điện & Bền nhiệt';
+                    reStateTitle.textContent = 'Trạng Thái Re⁴⁺ / ReO₂ — Rheni Đioxit Dẫn Điện & Hấp Thụ Khả Kiến';
+                    reStateDesc.innerHTML = 'Hợp chất <strong class="text-indigo-300">ReO₂</strong> (rheni ở số oxi hóa <strong class="font-mono text-indigo-300">+4</strong>) có độ dẫn điện kim loại và hấp thụ rộng trên phổ khả kiến do electron d tự do / chuyển dịch điện tử, là pha trung gian nhiệt-hóa học quan trọng.';
+                    reStateHighlight.textContent = 'Dẫn điện tốt • Hấp thụ rộng dải khả kiến • Pha trung gian +4';
+                    reStateNote.textContent = 'ReO₂ hấp thụ mạnh qua dải khả kiến nên có màu tối sẫm, phản xạ tăng dần về cận hồng ngoại.';
+                    reSpecModeTag.textContent = 'Phổ quang học Re⁴⁺ / ReO₂ (200–800 nm)';
+                    reCurveLegend.textContent = '● Đường liền: Đáp ứng phản xạ tương đối của ReO₂ (+4)';
+                    reCurveLegend.className = 'text-indigo-300 font-bold';
+                } else {
+                    reStateSwatch.className = 'w-6 h-6 rounded-full bg-amber-400 shadow-[0_0_16px_rgba(251,191,36,0.85)] flex-shrink-0 transition-all';
+                    reStateBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-200 font-mono text-xs font-bold';
+                    reStateBadge.textContent = 'Re⁷⁺ / ReO₄⁻ / Re₂O₇ • Hóa trị +7 (d⁰) • Hấp thụ UV';
+                    reStateTitle.textContent = 'Trạng Thái Re⁷⁺ / ReO₄⁻ / Re₂O₇ — Hóa Trị Cao Nhất +7 & Tiền Chất';
+                    reStateDesc.innerHTML = 'Ở trạng thái oxi hóa cao nhất <strong class="text-amber-300">+7 (Re⁷⁺)</strong>, ion perrhenat <strong class="font-mono text-amber-300">ReO₄⁻</strong> và đirheni heptoxit <strong class="font-mono text-sky-300">Re₂O₇</strong> có cấu hình lõi <span class="font-mono text-white">d⁰</span>, hấp thụ chủ yếu ở vùng tử ngoại (UV) và là tiền chất quan trọng cho xúc tác &amp; hóa chất rheni.';
+                    reStateHighlight.textContent = 'Hóa trị +7 đặc trưng Nhóm 7 • Bờ hấp thụ UV • Tiền chất xúc tác';
+                    reStateNote.textContent = 'Do thiếu electron d hóa trị (d⁰), các hệ Re⁷⁺ tinh khiết hấp thụ mạnh ở vùng tử ngoại bước sóng ngắn.';
+                    reSpecModeTag.textContent = 'Phổ phản xạ / UV của Re⁷⁺ (200–800 nm)';
+                    reCurveLegend.textContent = '● Đường liền: Phổ phản xạ tương đối của pha Re⁷⁺ (bờ hấp thụ UV)';
+                    reCurveLegend.className = 'text-amber-300 font-bold';
+                }
+                drawReSpectrumChart();
+            }
+
+            btnReTab0.addEventListener('click', () => selectReOxTab('re0'));
+            btnReTab4.addEventListener('click', () => selectReOxTab('re4'));
+            btnReTab7.addEventListener('click', () => selectReOxTab('re7'));
+            reCard0.addEventListener('click', () => selectReOxTab('re0'));
+            reCard4.addEventListener('click', () => selectReOxTab('re4'));
+            reCard7.addEventListener('click', () => selectReOxTab('re7'));
+
+            function getReColorBand(wl) {
+                if (wl < 380) return 'Tử ngoại (UV)';
+                if (wl < 450) return 'Tím / Chàm (Khả kiến)';
+                if (wl < 495) return 'Lam (Khả kiến)';
+                if (wl < 570) return 'Lục (Khả kiến)';
+                if (wl < 590) return 'Vàng (Khả kiến)';
+                if (wl < 620) return 'Cam (Khả kiến)';
+                if (wl <= 750) return 'Đỏ (Khả kiến)';
+                return 'Hồng ngoại gần (NIR)';
+            }
+
+            function getReSpectralCurve(wl) {
+                if (activeReTab === 're0') {
+                    const tNorm = (wl - 200) / 600;
+                    return Math.min(1, 0.48 + 0.44 * Math.pow(tNorm, 0.7));
+                } else if (activeReTab === 're4') {
+                    const tNorm = (wl - 200) / 600;
+                    return Math.min(1, 0.24 + 0.26 * Math.pow(tNorm, 1.1));
+                } else {
+                    const edge = 1 / (1 + Math.exp(-(wl - 335) / 26));
+                    return Math.min(1, 0.18 + 0.72 * edge);
+                }
+            }
+
+            function drawReSpectrumChart() {
+                const dpr = window.devicePixelRatio || 1;
+                const rect = reSpecCanvas.getBoundingClientRect();
+                const width = rect.width || reSpecCanvas.parentElement.clientWidth - 32;
+                const height = rect.height || 240;
+                reSpecCanvas.width = width * dpr;
+                reSpecCanvas.height = height * dpr;
+                sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+                sCtx.clearRect(0, 0, width, height);
+
+                const padL = 36;
+                const padR = 16;
+                const padT = 16;
+                const padB = 34;
+                const plotW = Math.max(40, width - padL - padR);
+                const plotH = Math.max(40, height - padT - padB);
+
+                const minWl = 200;
+                const maxWl = 800;
+                const spanWl = maxWl - minWl;
+
+                // Dải phổ 200–800 nm (UV -> Khả kiến 380–750 nm -> NIR)
+                const visGrad = sCtx.createLinearGradient(padL, 0, padL + plotW, 0);
+                visGrad.addColorStop(0.00, '#4f46e5');
+                visGrad.addColorStop(0.30, '#6366f1');
+                visGrad.addColorStop(0.42, '#38bdf8');
+                visGrad.addColorStop(0.60, '#10b981');
+                visGrad.addColorStop(0.75, '#f59e0b');
+                visGrad.addColorStop(0.90, '#ef4444');
+                visGrad.addColorStop(1.00, '#7f1d1d');
+
+                sCtx.fillStyle = visGrad;
+                sCtx.globalAlpha = 0.65;
+                sCtx.fillRect(padL, padT + plotH + 4, plotW, 7);
+                sCtx.globalAlpha = 1;
+
+                sCtx.font = '10px "JetBrains Mono", monospace';
+                sCtx.textAlign = 'center';
+                [200, 300, 380, 500, 620, 750, 800].forEach(wl => {
+                    const x = padL + ((wl - minWl) / spanWl) * plotW;
+                    sCtx.fillStyle = '#94a3b8';
+                    sCtx.fillText(`${wl}`, x, padT + plotH + 23);
+
+                    sCtx.beginPath();
+                    sCtx.moveTo(x, padT);
+                    sCtx.lineTo(x, padT + plotH);
+                    sCtx.strokeStyle = 'rgba(71, 85, 105, 0.22)';
+                    sCtx.stroke();
+                });
+
+                let strokeCol = '#38bdf8';
+                let fillCol = 'rgba(56, 189, 248, 0.18)';
+                if (activeReTab === 're4') {
+                    strokeCol = '#818cf8';
+                    fillCol = 'rgba(129, 140, 248, 0.18)';
+                } else if (activeReTab === 're7') {
+                    strokeCol = '#fbbf24';
+                    fillCol = 'rgba(251, 191, 36, 0.18)';
+                }
+
+                sCtx.beginPath();
+                sCtx.moveTo(padL, padT + plotH);
+                for (let px = 0; px <= plotW; px++) {
+                    const wl = minWl + (px / plotW) * spanWl;
+                    const y = padT + plotH * (1 - getReSpectralCurve(wl));
+                    if (px === 0) sCtx.moveTo(padL + px, y);
+                    else sCtx.lineTo(padL + px, y);
+                }
+                sCtx.lineTo(padL + plotW, padT + plotH);
+                sCtx.closePath();
+                sCtx.fillStyle = fillCol;
+                sCtx.fill();
+
+                sCtx.beginPath();
+                for (let px = 0; px <= plotW; px++) {
+                    const wl = minWl + (px / plotW) * spanWl;
+                    const y = padT + plotH * (1 - getReSpectralCurve(wl));
+                    if (px === 0) sCtx.moveTo(padL + px, y);
+                    else sCtx.lineTo(padL + px, y);
+                }
+                sCtx.strokeStyle = strokeCol;
+                sCtx.lineWidth = 2.5;
+                sCtx.stroke();
+
+                const hx = padL + ((reHoverWl - minWl) / spanWl) * plotW;
+                const val = getReSpectralCurve(reHoverWl);
+                const hy = padT + plotH * (1 - val);
+
+                sCtx.strokeStyle = 'rgba(248, 250, 252, 0.35)';
+                sCtx.setLineDash([3, 3]);
+                sCtx.beginPath();
+                sCtx.moveTo(hx, padT);
+                sCtx.lineTo(hx, padT + plotH);
+                sCtx.stroke();
+                sCtx.setLineDash([]);
+
+                sCtx.beginPath();
+                sCtx.arc(hx, hy, 4.5, 0, Math.PI * 2);
+                sCtx.fillStyle = strokeCol;
+                sCtx.fill();
+
+                const band = getReColorBand(reHoverWl);
+                const metricLabel = activeReTab === 're0'
+                    ? 'Phản xạ Re⁰'
+                    : (activeReTab === 're4' ? 'Phản xạ ReO₂' : 'Phản xạ Re⁷⁺');
+
+                let explain = '';
+                if (activeReTab === 're0') {
+                    explain = 'Electron dẫn kim loại phản xạ mạnh dải khả kiến và tăng lên cận hồng ngoại';
+                } else if (activeReTab === 're4') {
+                    explain = 'ReO₂ hấp thụ rộng qua dải khả kiến nên bề mặt có sắc tối sẫm';
+                } else {
+                    explain = reHoverWl < 350
+                        ? 'Hấp thụ chuyển điện tích vùng tử ngoại (UV) đặc trưng pha Re⁷⁺ (d⁰)'
+                        : 'Ít hấp thụ trực tiếp d–d ở vùng khả kiến/NIR do cấu hình lõi d⁰';
+                }
+
+                reSpecHoverReadout.textContent =
+                    `${Math.round(reHoverWl)} nm • ${band} • ${metricLabel}: ${Math.round(val * 100)}% • ${explain}`;
+            }
+
+            reSpecCanvas.addEventListener('mousemove', (e) => {
+                const rect = reSpecCanvas.getBoundingClientRect();
+                const padL = 36;
+                const padR = 16;
+                const plotW = Math.max(40, rect.width - padL - padR);
+                const relX = Math.min(1, Math.max(0, (e.clientX - rect.left - padL) / plotW));
+                reHoverWl = 200 + relX * 600;
+                drawReSpectrumChart();
+            });
+
+            reSpecCanvas.addEventListener('mouseleave', () => {
+                reHoverWl = activeReTab === 're7' ? 310 : (activeReTab === 're4' ? 520 : 620);
+                drawReSpectrumChart();
+            });
+
+            window.addEventListener('resize', drawReSpectrumChart);
+            drawReSpectrumChart();
+
+
+            // =========================================================================
+            // 4. PHÒNG THÍ NGHIỆM (CHẾ ĐỘ A: Ni–Re & RÃO 600–1.250 °C | CHẾ ĐỘ B: Pt–Re 350–550 °C)
+            // =========================================================================
+            const btnReLabA = document.getElementById('btnReLabA');
+            const btnReLabB = document.getElementById('btnReLabB');
+            const reCreepPanel = document.getElementById('reCreepPanel');
+            const reCatPanel = document.getElementById('reCatPanel');
+            const re75LabNoteCard = document.getElementById('re75LabNoteCard');
+            const re75LabLeftTag = document.getElementById('re75LabLeftTag');
+            const re75LabRightTag = document.getElementById('re75LabRightTag');
+
+            const reTempSlider = document.getElementById('reTempSlider');
+            const reTempValue = document.getElementById('reTempValue');
+            const reAlloySlider = document.getElementById('reAlloySlider');
+            const reAlloyValue = document.getElementById('reAlloyValue');
+            const reCreepRatingReadout = document.getElementById('reCreepRatingReadout');
+            const reDiffusionReadout = document.getElementById('reDiffusionReadout');
+            const reSuitabilityReadout = document.getElementById('reSuitabilityReadout');
+
+            const reReactorTempSlider = document.getElementById('reReactorTempSlider');
+            const reReactorTempValue = document.getElementById('reReactorTempValue');
+            const reRatioSlider = document.getElementById('reRatioSlider');
+            const reRatioValue = document.getElementById('reRatioValue');
+            const reCatConversionReadout = document.getElementById('reCatConversionReadout');
+            const reCatCokingReadout = document.getElementById('reCatCokingReadout');
+
+            const re75LabCanvas = document.getElementById('re75LabCanvas');
+            const lCtx = re75LabCanvas.getContext('2d');
+            const re75LabWrapper = document.getElementById('re75-lab-canvas-wrapper');
+
+            let currentRe75LabMode = 'creep'; // 'creep' | 'catalysis'
+            let reTempC = 1040;                // 600 .. 1250 °C
+            let reAlloyPct = 6.0;              // 0 .. 6.0 % Re
+            let reReactorTempC = 490;          // 350 .. 550 °C
+            let reRatioPct = 80;               // 10 .. 100 %
+
+            function computeNiReCreepMetrics() {
+                // Nhiệt độ chịu rão tham chiếu tăng tuyến tính theo hàm lượng Re (0% -> ~930 °C, 6% -> ~1.130 °C)
+                const baseLimit = 930 + (reAlloyPct / 6) * 200;
+                const margin = Math.round(baseLimit - reTempC);
+
+                let creepRating = '';
+                let diffusionStr = '';
+                let suitability = '';
+                let suitClass = 'text-emerald-300 font-bold';
+
+                if (reAlloyPct < 1.0) {
+                    diffusionStr = 'Yếu (Thiếu nguyên tử Re hãm)';
+                } else if (reAlloyPct < 4.0) {
+                    diffusionStr = 'Trung bình–Cao (Hãm khuếch tán rõ rệt)';
+                } else {
+                    diffusionStr = 'Rất cao (Chậm khuếch tán mạnh)';
+                }
+
+                if (margin >= 60) {
+                    creepRating = `Rất cao (+${margin} °C biên độ)`;
+                    suitability = 'Phù hợp cao • Ít biến dạng rão';
+                    suitClass = 'text-emerald-300 font-bold';
+                } else if (margin >= -35) {
+                    creepRating = `Trung bình (${margin >= 0 ? '+' + margin : margin} °C biên độ)`;
+                    suitability = 'Cần kiểm soát tải & làm mát';
+                    suitClass = 'text-amber-300 font-bold';
+                } else {
+                    creepRating = `Thấp / Vượt ngưỡng (${margin} °C)`;
+                    suitability = 'Nguy cơ biến dạng rão nhanh';
+                    suitClass = 'text-rose-400 font-bold';
+                }
+
+                return { baseLimit, margin, creepRating, diffusionStr, suitability, suitClass };
+            }
+
+            function computePtReCatMetrics() {
+                // Vùng tối ưu reforming thường quanh 470–515 °C; hiệu suất & kháng cốc phụ thuộc nhiệt độ và tỷ lệ/độ ổn định Pt–Re
+                const tempDelta = Math.abs(reReactorTempC - 490);
+                const tempFactor = Math.max(0.45, 1 - tempDelta / 260);
+                const ratioFactor = reRatioPct / 100;
+                const conversionPct = Math.min(98, Math.max(25, Math.round((32 + 52 * ratioFactor) * tempFactor + (reReactorTempC - 350) * 0.06)));
+
+                const cokingScore = Math.min(0.99, Math.max(0.15, ratioFactor * 0.78 + (1 - Math.max(0, (reReactorTempC - 485) / 80)) * 0.22));
+                let cokingStr = 'Rất tốt (Hạn chế cốc trên Pt)';
+                if (cokingScore < 0.45) cokingStr = 'Kém (Dễ đóng cốc ở nhiệt cao / tỷ lệ thấp)';
+                else if (cokingScore < 0.72) cokingStr = 'Khá (Kiểm soát cốc ổn định)';
+
+                return { conversionPct, cokingScore, cokingStr };
+            }
+
+            function updateRe75LabReadouts() {
+                reTempValue.textContent = `${reTempC.toLocaleString('vi-VN')} °C`;
+                reAlloyValue.textContent = `${reAlloyPct.toFixed(1).replace('.', ',')} % Re`;
+
+                const cr = computeNiReCreepMetrics();
+                reCreepRatingReadout.textContent = cr.creepRating;
+                reDiffusionReadout.textContent = cr.diffusionStr;
+                reSuitabilityReadout.textContent = cr.suitability;
+                reSuitabilityReadout.className = cr.suitClass;
+
+                reReactorTempValue.textContent = `${reReactorTempC} °C`;
+                reRatioValue.textContent = `${reRatioPct}%`;
+
+                const cat = computePtReCatMetrics();
+                reCatConversionReadout.textContent = `~${cat.conversionPct}% chuyển hóa`;
+                reCatCokingReadout.textContent = cat.cokingStr;
+            }
+
+            btnReLabA.addEventListener('click', () => {
+                currentRe75LabMode = 'creep';
+                btnReLabA.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-mono font-bold bg-sky-400 text-slate-950 shadow-re75-alloy transition-all cursor-pointer';
+                btnReLabB.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-mono font-bold text-amber-300 hover:text-white transition-all cursor-pointer';
+                reCreepPanel.classList.remove('hidden');
+                reCatPanel.classList.add('hidden');
+                re75LabNoteCard.innerHTML = '<strong class="text-sky-300">Siêu hợp kim Ni–Re &amp; chống biến dạng rão:</strong> Khi tăng hàm lượng Re (0% → 6%), nguyên tử Rheni khuếch tán chậm trong nền niken giúp làm chậm biến dạng rão và tăng giới hạn chịu nhiệt ở vùng 600–1.250 °C.';
+                re75LabLeftTag.textContent = 'CHẾ ĐỘ A: SIÊU HỢP KIM Ni–Re & BIẾN DẠNG RÃO (600–1.250 °C)';
+                re75LabLeftTag.className = 'text-sky-300';
+                re75LabRightTag.textContent = 'CHỐNG RÃO, KHUẾCH TÁN & BIÊN ĐỘ NHIỆT';
+            });
+
+            btnReLabB.addEventListener('click', () => {
+                currentRe75LabMode = 'catalysis';
+                btnReLabB.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-mono font-bold bg-amber-400 text-slate-950 shadow-re75-cat transition-all cursor-pointer';
+                btnReLabA.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-mono font-bold text-sky-300 hover:text-white transition-all cursor-pointer';
+                reCatPanel.classList.remove('hidden');
+                reCreepPanel.classList.add('hidden');
+                re75LabNoteCard.innerHTML = '<strong class="text-amber-300">Xúc tác Pt–Re &amp; phản ứng oxi hóa / reforming:</strong> Rheni kết hợp cùng bạch kim (Pt–Re) giúp điều hòa tâm kim loại, tăng độ ổn định chuyển hóa và giảm tích tụ cốc ở vùng 350–550 °C.';
+                re75LabLeftTag.textContent = 'CHẾ ĐỘ B: XÚC TÁC Pt–Re & REFORMING / OXI HÓA (350–550 °C)';
+                re75LabLeftTag.className = 'text-amber-300';
+                re75LabRightTag.textContent = 'HIỆU SUẤT CHUYỂN HÓA & KHÁNG ĐÓNG CỐC';
+            });
+
+            reTempSlider.addEventListener('input', (e) => {
+                reTempC = parseInt(e.target.value, 10);
+                updateRe75LabReadouts();
+            });
+
+            reAlloySlider.addEventListener('input', (e) => {
+                reAlloyPct = parseFloat(e.target.value);
+                updateRe75LabReadouts();
+            });
+
+            reReactorTempSlider.addEventListener('input', (e) => {
+                reReactorTempC = parseInt(e.target.value, 10);
+                updateRe75LabReadouts();
+            });
+
+            reRatioSlider.addEventListener('input', (e) => {
+                reRatioPct = parseInt(e.target.value, 10);
+                updateRe75LabReadouts();
+            });
+
+            function resizeRe75LabCanvas() {
+                const rect = re75LabWrapper.getBoundingClientRect();
+                const dpr = window.devicePixelRatio || 1;
+                re75LabCanvas.width = rect.width * dpr;
+                re75LabCanvas.height = rect.height * dpr;
+                lCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+            window.addEventListener('resize', resizeRe75LabCanvas);
+            resizeRe75LabCanvas();
+
+            function renderRe75Lab(timestamp) {
+                const dpr = window.devicePixelRatio || 1;
+                const width = re75LabCanvas.width / dpr;
+                const height = re75LabCanvas.height / dpr;
+                if (width === 0 || height === 0) {
+                    requestAnimationFrame(renderRe75Lab);
+                    return;
+                }
+
+                lCtx.clearRect(0, 0, width, height);
+
+                if (currentRe75LabMode === 'creep') {
+                    const cr = computeNiReCreepMetrics();
+                    const padX = 24;
+                    const topY = 26;
+                    const boxW = Math.max(150, width - padX * 2);
+                    const boxH = Math.max(125, height - 105);
+
+                    lCtx.fillStyle = 'rgba(15, 23, 42, 0.88)';
+                    lCtx.strokeStyle = 'rgba(56, 189, 248, 0.42)';
+                    lCtx.lineWidth = 1.6;
+                    lCtx.beginPath();
+                    lCtx.roundRect(padX, topY, boxW, boxH, 14);
+                    lCtx.fill();
+                    lCtx.stroke();
+
+                    const heatRatio = Math.min(1, Math.max(0, (reTempC - 600) / 650));
+                    const creepDeflect = Math.max(0, (reTempC - cr.baseLimit) / 300) * 16;
+
+                    const bladeY = topY + boxH * 0.46 + creepDeflect;
+                    const startX = padX + 24;
+                    const endX = padX + boxW - 24;
+                    const pulse = 0.9 + 0.1 * Math.sin(timestamp * 0.005);
+
+                    const glowCol = cr.margin >= 60 ? '#38bdf8' : (cr.margin >= -35 ? '#fbbf24' : '#f43f5e');
+
+                    lCtx.save();
+                    lCtx.shadowBlur = (8 + heatRatio * 18) * pulse;
+                    lCtx.shadowColor = glowCol;
+                    lCtx.strokeStyle = glowCol;
+                    lCtx.lineWidth = 5;
+                    lCtx.beginPath();
+                    lCtx.moveTo(startX, topY + boxH * 0.46);
+                    lCtx.quadraticCurveTo((startX + endX) / 2, bladeY + creepDeflect * 1.4, endX, topY + boxH * 0.46);
+                    lCtx.stroke();
+                    lCtx.restore();
+
+                    const reDots = Math.round((reAlloyPct / 6) * 12);
+                    for (let d = 0; d < reDots; d++) {
+                        const f = (d + 0.5) / reDots;
+                        const dx = startX + f * (endX - startX);
+                        const dy = topY + boxH * 0.46 + Math.sin(d * 1.9 + timestamp * 0.0012) * 5;
+                        lCtx.beginPath();
+                        lCtx.arc(dx, dy, 3.8, 0, Math.PI * 2);
+                        lCtx.fillStyle = '#fde68a';
+                        lCtx.fill();
+                    }
+
+                    lCtx.font = 'bold 11px "JetBrains Mono", monospace';
+                    lCtx.textAlign = 'left';
+                    lCtx.fillStyle = '#7dd3fc';
+                    lCtx.fillText(
+                        `Ni-${reAlloyPct.toFixed(1)}%Re • T = ${reTempC.toLocaleString('vi-VN')} °C • ${cr.creepRating.toUpperCase()}`,
+                        padX,
+                        topY + boxH + 22
+                    );
+
+                    lCtx.fillStyle = '#fde68a';
+                    lCtx.fillText(
+                        `KHUẾCH TÁN: ${cr.diffusionStr.toUpperCase()}  •  ${cr.suitability.toUpperCase()}`,
+                        padX,
+                        topY + boxH + 38
+                    );
+                } else {
+                    const cat = computePtReCatMetrics();
+                    const padX = 24;
+                    const topY = 26;
+                    const boxW = Math.max(150, width - padX * 2);
+                    const boxH = Math.max(125, height - 105);
+
+                    lCtx.fillStyle = 'rgba(15, 23, 42, 0.88)';
+                    lCtx.strokeStyle = 'rgba(251, 191, 36, 0.42)';
+                    lCtx.lineWidth = 1.6;
+                    lCtx.beginPath();
+                    lCtx.roundRect(padX, topY, boxW, boxH, 14);
+                    lCtx.fill();
+                    lCtx.stroke();
+
+                    const surfY = topY + boxH * 0.68;
+                    const startX = padX + 24;
+                    const endX = padX + boxW - 24;
+
+                    lCtx.strokeStyle = 'rgba(148, 163, 184, 0.45)';
+                    lCtx.lineWidth = 3;
+                    lCtx.beginPath();
+                    lCtx.moveTo(startX, surfY);
+                    lCtx.lineTo(endX, surfY);
+                    lCtx.stroke();
+
+                    const siteCount = 8;
+                    for (let s = 0; s < siteCount; s++) {
+                        const sx = startX + ((s + 0.5) / siteCount) * (endX - startX);
+                        const isReSite = s % 2 === 1;
+                        lCtx.beginPath();
+                        lCtx.arc(sx, surfY, 5.5, 0, Math.PI * 2);
+                        lCtx.fillStyle = isReSite ? '#38bdf8' : '#fbbf24';
+                        lCtx.fill();
+                    }
+
+                    const speedFactor = 0.0014 + ((reReactorTempC - 350) / 200) * 0.0024;
+                    const pCount = 9;
+                    for (let p = 0; p < pCount; p++) {
+                        const prog = ((timestamp * speedFactor + p * 0.14) % 1);
+                        const px = startX + prog * (endX - startX);
+                        const py = surfY - 14 - Math.sin(prog * Math.PI) * (boxH * 0.34);
+
+                        lCtx.beginPath();
+                        lCtx.arc(px, py, 3.6, 0, Math.PI * 2);
+                        lCtx.fillStyle = cat.cokingScore >= 0.65 ? '#34d399' : '#fbbf24';
+                        lCtx.fill();
+                    }
+
+                    lCtx.font = 'bold 11px "JetBrains Mono", monospace';
+                    lCtx.textAlign = 'left';
+                    lCtx.fillStyle = '#fde68a';
+                    lCtx.fillText(
+                        `Pt–Re (${reRatioPct}%) • T = ${reReactorTempC} °C • CHUYỂN HÓA: ~${cat.conversionPct}%`,
+                        padX,
+                        topY + boxH + 22
+                    );
+
+                    lCtx.fillStyle = '#7dd3fc';
+                    lCtx.fillText(
+                        `KHÁNG ĐÓNG CỐC: ${cat.cokingStr.toUpperCase()}`,
+                        padX,
+                        topY + boxH + 38
+                    );
+                }
+
+                requestAnimationFrame(renderRe75Lab);
+            }
+
+            updateRe75LabReadouts();
+            requestAnimationFrame(renderRe75Lab);
+
+
+            // =========================================================================
+            // 5. BÀI TRẮC NGHIỆM 3 CÂU HỎI VỀ RHENI (Re - 75)
+            // =========================================================================
+            const re75QuizData = [
+                {
+                    question: '1. Rheni (Re, Z = 75) có cấu hình electron, khối lượng riêng và nhiệt độ nóng chảy / sôi nào?',
+                    options: [
+                        'Cấu hình [Xe] 4f¹⁴ 5d⁵ 6s², khối lượng riêng ~21,02 g/cm³, nóng chảy ~3.186 °C và sôi ~5.596 °C',
+                        'Cấu hình [Ne] 3s² 3p¹, khối lượng riêng ~2,70 g/cm³ và nóng chảy ở 660 °C',
+                        'Cấu hình [Xe] 4f¹⁴ 5d¹⁰ 6s¹, là kim loại kiềm nhẹ có điểm nóng chảy dưới 100 °C'
+                    ],
+                    correct: 0,
+                    explanation: 'Chính xác! Rheni (Z = 75, ~186,207 u, Nhóm 7 Chu kỳ 6) có cấu hình [Xe] 4f¹⁴ 5d⁵ 6s² (K:2, L:8, M:18, N:32, O:13, P:2), khối lượng riêng ~21,02 g/cm³, điểm nóng chảy ~3.186 °C và điểm sôi ~5.596 °C.'
+                },
+                {
+                    question: '2. Rheni được phát hiện vào năm nào, tại đâu, bởi ai và vì sao được phát hiện muộn?',
+                    options: [
+                        'Năm 1925 tại Berlin bởi Walter Noddack, Ida Tacke và Otto Berg; phát hiện muộn do cực kỳ hiếm trong vỏ Trái Đất và đặt theo sông Rhine (*Rhenus*)',
+                        'Năm 1789 tại Paris bởi Antoine Lavoisier; đặt theo sao Thổ',
+                        'Năm 1898 tại Warsaw bởi Marie Curie; là nguyên tố phóng xạ nhân tạo'
+                    ],
+                    correct: 0,
+                    explanation: 'Đúng vậy! Năm 1925 tại Berlin, Walter Noddack, Ida Tacke và Otto Berg phát hiện rhenium qua phổ tia X và đặt tên theo dòng sông Rhine (*Rhenus*), do nguyên tố này có hàm lượng cực kỳ thấp trong vỏ Trái Đất.'
+                },
+                {
+                    question: '3. Rheni và các đồng vị / hợp chất của nó được ứng dụng nổi bật trong những lĩnh vực nào?',
+                    options: [
+                        'Siêu hợp kim Ni–Re chống biến dạng rão cho cánh tuabin hàng không, xúc tác Pt–Re & hóa chất tinh khiết, dây tóc/đầu phát X-quang/cảm biến nhiệt độ cao, và đồng vị ¹⁸⁸Re cùng địa hóa học ¹⁸⁷Re/¹⁸⁷Os',
+                        'Chỉ dùng làm chất tạo bọt xà phòng và phân bón vô cơ',
+                        'Chỉ dùng làm ống dẫn khí lỏng ở nhiệt độ dưới -250 °C'
+                    ],
+                    correct: 0,
+                    explanation: 'Tuyệt vời! Rheni đóng vai trò then chốt trong siêu hợp kim Ni–Re, xúc tác Pt–Re, linh kiện/cảm biến nhiệt độ cao & X-quang, y học hạt nhân với ¹⁸⁸Re và định tuổi địa hóa học ¹⁸⁷Re/¹⁸⁷Os.'
+                }
+            ];
+
+            const re75QuizContainer = document.getElementById('re75QuizContainer');
+            const re75QuizScore = document.getElementById('re75QuizScore');
+            const resetRe75QuizBtn = document.getElementById('resetRe75QuizBtn');
+            let re75QuizAnswers = [null, null, null];
+
+            function renderRe75Quiz() {
+                re75QuizContainer.innerHTML = '';
+                let score = 0;
+                re75QuizAnswers.forEach((ans, idx) => {
+                    if (ans === re75QuizData[idx].correct) score++;
+                });
+                re75QuizScore.textContent = `${score} / ${re75QuizData.length}`;
+
+                re75QuizData.forEach((q, qIdx) => {
+                    const card = document.createElement('div');
+                    card.className = 'p-5 rounded-2xl bg-slate-950/90 border border-slate-800 flex flex-col justify-between space-y-4';
+
+                    const title = document.createElement('h4');
+                    title.className = 'font-bold text-white text-sm sm:text-base leading-snug';
+                    title.textContent = q.question;
+                    card.appendChild(title);
+
+                    const optsBox = document.createElement('div');
+                    optsBox.className = 'space-y-2';
+
+                    q.options.forEach((optText, oIdx) => {
+                        const btn = document.createElement('button');
+                        btn.type = 'button';
+                        const chosen = re75QuizAnswers[qIdx];
+                        const answered = chosen !== null;
+
+                        let cls = 'w-full text-left p-3 rounded-xl border text-xs sm:text-sm transition-all cursor-pointer ';
+                        if (!answered) {
+                            cls += 'bg-slate-900/90 border-slate-800 hover:border-sky-400/60 text-slate-200';
+                        } else if (oIdx === q.correct) {
+                            cls += 'bg-emerald-950/75 border-emerald-400 text-emerald-200 font-semibold';
+                        } else if (oIdx === chosen) {
+                            cls += 'bg-rose-950/75 border-rose-500 text-rose-200';
+                        } else {
+                            cls += 'bg-slate-900/40 border-slate-800/60 text-slate-500';
+                        }
+
+                        btn.className = cls;
+                        btn.textContent = optText;
+                        btn.disabled = answered;
+                        btn.addEventListener('click', () => {
+                            re75QuizAnswers[qIdx] = oIdx;
+                            renderRe75Quiz();
+                        });
+                        optsBox.appendChild(btn);
+                    });
+
+                    card.appendChild(optsBox);
+
+                    const fb = document.createElement('div');
+                    if (re75QuizAnswers[qIdx] !== null) {
+                        const ok = re75QuizAnswers[qIdx] === q.correct;
+                        fb.className = `p-3 rounded-xl text-xs leading-relaxed ${
+                            ok
+                                ? 'bg-emerald-500/10 border border-emerald-500/30 text-emerald-300'
+                                : 'bg-rose-500/10 border border-rose-500/30 text-rose-300'
+                        }`;
+                        fb.innerHTML = `<strong>${ok ? 'Chính xác!' : 'Chưa đúng!'}</strong> ${q.explanation}`;
+                    } else {
+                        fb.className = 'text-[11px] font-mono text-slate-500';
+                        fb.textContent = 'Nhấp vào một đáp án để chấm điểm tự động và xem giải thích chi tiết.';
+                    }
+                    card.appendChild(fb);
+
+                    re75QuizContainer.appendChild(card);
+                });
+            }
+
+            resetRe75QuizBtn.addEventListener('click', () => {
+                re75QuizAnswers = [null, null, null];
+                renderRe75Quiz();
+            });
+
+            renderRe75Quiz();
+        });
+    </script>
+</body>
+</html>
